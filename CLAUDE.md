@@ -578,6 +578,20 @@ misdated share is a floor for every provider. The judge sees `MISDATED: page
 and its penalties. Scores from runs analysed before 2026-12-08 carry no misdate
 penalty and are not comparable with later ones.
 
+**Why `analyse.py` checkpoints:** a full analysis is several hundred labelling
+calls plus two ~200k-token judge calls, and until 2026-12-14 nothing was
+written until all of them had finished, so running out of API credit on the
+industries judge call (2026-12-13 run) lost every label and the companies
+judgement. `Checkpoint` now saves the anonymisation mapping and each call's
+result to `{output_dir}/analysis-checkpoint.json` as it lands; rerunning the
+same command resumes. The mapping must be reused because labels and judge text
+are only valid under the letters they were produced with. Each entry carries
+the hash of its exact prompt and is reused only if the rerun builds the same
+prompt; a different model, label model, effort, row cap, label-pass count,
+`--url-checks` mode or input file (CSVs, `queries.json`) discards the file.
+It is deleted once the analysis files are written (the README summary after
+that is recoverable with `--readme-only`); `--fresh` ignores it.
+
 **Why the system prompt forbids hedging:** The point of this tool is to get honest competitive intelligence about where Syracuse falls short. A model that hedges or refuses to rank defeats the purpose.
 
 ## The article schema

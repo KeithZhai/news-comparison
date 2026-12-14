@@ -16,6 +16,7 @@ Usage:
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import os
@@ -23,6 +24,7 @@ import random
 import re
 import statistics
 import string
+import threading
 import time
 import unicodedata
 from collections import Counter, defaultdict
@@ -1073,10 +1075,87 @@ def majority_label(votes: list[dict]) -> dict:
     return {"label": top, "about": about, "votes": names}
 
 
+CHECKPOINT_NAME = "analysis-checkpoint.json"
+
+
+def _sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _file_sha(path: str) -> str | None:
+    if not os.path.exists(path):
+        return None
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+class Checkpoint:
+    """Paid-for work of one analysis, saved as each call lands, so a crash
+    (credit balance, network) part-way through does not cost what came before.
+
+    Holds the anonymisation mapping — labels and judge text are only valid
+    under the letters they were produced with — plus every labelling call and
+    each judge response. Each entry is stored with the hash of the exact prompt
+    that produced it and reused only when the rerun builds the same prompt, so
+    a change to the data, the prompt text or the date checks quietly re-asks.
+    A different model, label model, effort or row cap discards the whole file.
+    `run` deletes it once the analysis files are written."""
+
+    def __init__(self, path: str, fingerprint: dict, fresh: bool = False):
+        self.path = path
+        self._lock = threading.Lock()
+        self.data = {"fingerprint": fingerprint, "mapping": None, "entries": {}}
+        if fresh or not os.path.exists(path):
+            return
+        with open(path) as f:
+            saved = json.load(f)
+        if saved.get("fingerprint") != fingerprint:
+            print(f"  Checkpoint {path} is from different settings — starting afresh.")
+            return
+        self.data = saved
+        print(f"  Resuming from checkpoint {path}: "
+              f"{len(saved['entries'])} saved call(s).")
+
+    def _save(self) -> None:
+        tmp = self.path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(self.data, f, ensure_ascii=False)
+        os.replace(tmp, self.path)
+
+    def mapping(self, providers: list[str]) -> tuple[dict, dict] | None:
+        m = self.data.get("mapping")
+        if not m or sorted(m.values()) != sorted(providers):
+            return None
+        return m, {v: k for k, v in m.items()}
+
+    def set_mapping(self, label_to_provider: dict) -> None:
+        with self._lock:
+            # A new mapping invalidates everything produced under the old one.
+            if self.data.get("mapping") != label_to_provider:
+                self.data["entries"] = {}
+            self.data["mapping"] = label_to_provider
+            self._save()
+
+    def get(self, key: str, prompt: str):
+        e = self.data["entries"].get(key)
+        if e and e["prompt_sha"] == _sha(prompt):
+            return e["value"]
+        return None
+
+    def put(self, key: str, prompt: str, value) -> None:
+        with self._lock:
+            self.data["entries"][key] = {"prompt_sha": _sha(prompt), "value": value}
+            self._save()
+
+    def clear(self) -> None:
+        if os.path.exists(self.path):
+            os.remove(self.path)
+
+
 def label_rows(
     client, model: str, data: dict[str, dict[str, list[dict]]],
     profiles: dict[str, str], max_articles: int, kind: str = "companies",
-    passes: int | None = None,
+    passes: int | None = None, checkpoint: "Checkpoint | None" = None,
 ) -> dict[str, dict[str, list[dict | None]]]:
     """Label every shown row of every company or topic, `passes` times with a
     different shuffle each time, and keep the majority. Returns label → item →
@@ -1098,7 +1177,16 @@ def label_rows(
 
     def work(key):
         prompt, id_map = requests[key]
-        return key, _label_one_item(client, model, LABEL_SYSTEM_PROMPTS[kind], prompt, id_map)
+        system = LABEL_SYSTEM_PROMPTS[kind]
+        ck_key = json.dumps(["label", kind, *key], ensure_ascii=False)
+        if checkpoint is not None:
+            cached = checkpoint.get(ck_key, system + prompt)
+            if cached is not None:
+                return key, cached
+        labels = _label_one_item(client, model, system, prompt, id_map)
+        if checkpoint is not None:
+            checkpoint.put(ck_key, system + prompt, labels)
+        return key, labels
 
     votes: dict[tuple[str, str, int], list[dict]] = defaultdict(list)
     out: dict[str, dict[str, list]] = defaultdict(dict)
@@ -2692,6 +2780,8 @@ def call_claude(
     data_text: str,
     prompt_template: str,
     labels: list[str],
+    checkpoint: "Checkpoint | None" = None,
+    checkpoint_key: str = "judge",
 ) -> str:
     char_count = len(data_text)
     token_estimate = char_count // 4
@@ -2699,6 +2789,11 @@ def call_claude(
 
     user_message = fill_provider_counts(prompt_template, labels).replace("__DATA__", data_text)
     system_prompt = fill_provider_counts(SYSTEM_PROMPT, labels)
+    if checkpoint is not None:
+        cached = checkpoint.get(checkpoint_key, system_prompt + user_message)
+        if cached is not None:
+            print("  Using judge response saved in the checkpoint.")
+            return cached
     for attempt in range(4):
         try:
             # Current models reject the temperature param, so run-to-run
@@ -2713,7 +2808,10 @@ def call_claude(
                 messages=[{"role": "user", "content": user_message}],
             ) as stream:
                 response = stream.get_final_message()
-            return _response_text(response, "judge")
+            text = _response_text(response, "judge")
+            if checkpoint is not None:
+                checkpoint.put(checkpoint_key, system_prompt + user_message, text)
+            return text
         except anthropic.RateLimitError:
             if attempt == 3:
                 raise
@@ -3010,7 +3108,7 @@ def generate_readme_summary(
 
 def run(results_dir: str, output_dir: str | None = None, model: str = DEFAULT_MODEL,
         max_articles: int = DEFAULT_MAX_ARTICLES, label_model: str | None = None,
-        url_checks_mode: str = "full"):
+        url_checks_mode: str = "full", fresh: bool = False):
     if output_dir is None:
         output_dir = results_dir
 
@@ -3041,8 +3139,26 @@ def run(results_dir: str, output_dir: str | None = None, model: str = DEFAULT_MO
     )
     print(f"Providers found: {providers}")
 
-    # Anonymize
-    label_to_provider, provider_to_label = make_anonymization(providers)
+    os.makedirs(output_dir, exist_ok=True)
+    checkpoint = Checkpoint(
+        os.path.join(output_dir, CHECKPOINT_NAME),
+        {
+            "model": model, "label_model": label_model or model, "effort": EFFORT,
+            "max_articles": max_articles, "label_passes": LABEL_PASSES,
+            "url_checks": url_checks_mode,
+            **{name: _file_sha(os.path.join(results_dir, name))
+               for name in ("companies.csv", "industries.csv", "queries.json")},
+        },
+        fresh=fresh,
+    )
+
+    # Anonymize — reusing a checkpoint's letters, which its saved work depends on
+    saved_mapping = checkpoint.mapping(providers)
+    if saved_mapping:
+        label_to_provider, provider_to_label = saved_mapping
+    else:
+        label_to_provider, provider_to_label = make_anonymization(providers)
+        checkpoint.set_mapping(label_to_provider)
     print(f"Anonymization mapping (hidden from model): {label_to_provider}\n")
 
     client = anthropic.Anthropic(api_key=api_key)
@@ -3065,11 +3181,13 @@ def run(results_dir: str, output_dir: str | None = None, model: str = DEFAULT_MO
     # precision and coverage will be computed from.
     print(f"Labelling company rows ({label_model or model})…")
     row_labels = label_rows(
-        client, label_model or model, company_groups, manifest["profiles"], max_articles
+        client, label_model or model, company_groups, manifest["profiles"], max_articles,
+        checkpoint=checkpoint,
     )
     print(f"Labelling industry rows ({label_model or model})…")
     industry_labels = label_rows(
-        client, label_model or model, industry_groups, {}, max_articles, "industries"
+        client, label_model or model, industry_groups, {}, max_articles, "industries",
+        checkpoint=checkpoint,
     )
 
     # Companies analysis
@@ -3080,13 +3198,16 @@ def run(results_dir: str, output_dir: str | None = None, model: str = DEFAULT_MO
     )
 
     print("Calling Claude for companies analysis…")
+    companies_cached = "judge-companies" in checkpoint.data["entries"]
     companies_analysis = call_claude(
-        client, model, companies_data, COMPANIES_PROMPT, list(label_to_provider)
+        client, model, companies_data, COMPANIES_PROMPT, list(label_to_provider),
+        checkpoint, "judge-companies",
     )
 
-    # Pause to avoid hitting the per-minute token rate limit between the two calls
-    print("\nWaiting 60s to stay within token-per-minute rate limit…")
-    time.sleep(60)
+    if not companies_cached:
+        # Pause to avoid hitting the per-minute token rate limit between the two calls
+        print("\nWaiting 60s to stay within token-per-minute rate limit…")
+        time.sleep(60)
 
     # Industries analysis
     print("\nFormatting industries data…")
@@ -3096,7 +3217,8 @@ def run(results_dir: str, output_dir: str | None = None, model: str = DEFAULT_MO
 
     print("Calling Claude for industries analysis…")
     industries_analysis = call_claude(
-        client, model, industries_data, INDUSTRIES_PROMPT, list(label_to_provider)
+        client, model, industries_data, INDUSTRIES_PROMPT, list(label_to_provider),
+        checkpoint, "judge-industries",
     )
 
     # Parse and recompute server-side
@@ -3298,6 +3420,10 @@ def run(results_dir: str, output_dir: str | None = None, model: str = DEFAULT_MO
     print(f"  {industries_json_path}")
     print(f"  {labels_path}")
     print(f"  {key_path}")
+    # Everything paid for is in the files above; a README-summary failure
+    # below is recovered with --readme-only.
+    checkpoint.clear()
+
     print(f"\nDecode key:")
     for label, provider in sorted(label_to_provider.items()):
         print(f"  Provider {label} = {provider}")
@@ -3440,6 +3566,12 @@ Examples:
              "the check and its penalties (default: full)",
     )
     parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help=f"Ignore any {CHECKPOINT_NAME} left by an interrupted analysis and start over "
+             "(by default its saved labels and judge responses are reused)",
+    )
+    parser.add_argument(
         "--readme-only",
         action="store_true",
         help="Skip analysis; generate README snippet from existing AI-analysis files",
@@ -3449,7 +3581,7 @@ Examples:
         run_readme_only(args.results_dir, args.model)
     else:
         run(args.results_dir, args.output_dir, args.model, args.max_articles, args.label_model,
-            args.url_checks)
+            args.url_checks, args.fresh)
 
 
 if __name__ == "__main__":

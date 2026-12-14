@@ -1543,6 +1543,68 @@ class TestSharedUrlLabelledOnce:
 
 
 # ---------------------------------------------------------------------------
+# Checkpoint: paid-for calls survive a crash and are reused on the rerun.
+# ---------------------------------------------------------------------------
+
+from analyse import Checkpoint
+
+
+class TestCheckpoint:
+    def _client(self, calls, fail_after=None):
+        class Resp:
+            stop_reason = "end_turn"
+            class _B:
+                type = "text"
+                text = '{"rows": [{"id": "r1", "label": "on_target"}]}'
+            content = [_B()]
+
+        class Client:
+            class messages:
+                @staticmethod
+                def create(**kw):
+                    if fail_after is not None and len(calls) >= fail_after:
+                        raise RuntimeError("credit balance too low")
+                    calls.append(kw)
+                    return Resp()
+        return Client()
+
+    def test_rerun_reuses_saved_label_calls(self, tmp_path, monkeypatch):
+        monkeypatch.setattr("analyse.LABEL_WORKERS", 1)  # deterministic failure point
+        path = str(tmp_path / "ck.json")
+        groups = _groups([_crow("Acme", "https://a.com/1"), _crow("Beta", "https://b.com/1")])
+        calls = []
+        with pytest.raises(RuntimeError):
+            label_rows(self._client(calls, fail_after=2), "m", groups, {}, 20,
+                       passes=2, checkpoint=Checkpoint(path, {"v": 1}))
+        assert len(calls) == 2
+        calls2 = []
+        out = label_rows(self._client(calls2), "m", groups, {}, 20, passes=2,
+                         checkpoint=Checkpoint(path, {"v": 1}))
+        assert len(calls2) == 2  # only the two that never landed
+        assert out["A"]["Acme"][0]["label"] == "on_target"
+
+    def test_changed_prompt_or_settings_is_not_reused(self, tmp_path):
+        path = str(tmp_path / "ck.json")
+        ck = Checkpoint(path, {"v": 1})
+        ck.put("k", "prompt", "value")
+        assert Checkpoint(path, {"v": 1}).get("k", "prompt") == "value"
+        assert Checkpoint(path, {"v": 1}).get("k", "other prompt") is None
+        assert Checkpoint(path, {"v": 2}).get("k", "prompt") is None
+        assert Checkpoint(path, {"v": 1}, fresh=True).get("k", "prompt") is None
+
+    def test_mapping_is_kept_and_a_new_one_drops_entries(self, tmp_path):
+        path = str(tmp_path / "ck.json")
+        ck = Checkpoint(path, {"v": 1})
+        ck.set_mapping({"A": "Exa", "B": "Tavily"})
+        ck.put("k", "p", 1)
+        again = Checkpoint(path, {"v": 1})
+        assert again.mapping(["Tavily", "Exa"])[0] == {"A": "Exa", "B": "Tavily"}
+        assert again.mapping(["Exa", "Linkup"]) is None
+        again.set_mapping({"A": "Tavily", "B": "Exa"})
+        assert again.get("k", "p") is None
+
+
+# ---------------------------------------------------------------------------
 # Spend: totals from usage.jsonl per provider label and query kind, divided by
 # clean rows. Reported, never scored.
 # ---------------------------------------------------------------------------
