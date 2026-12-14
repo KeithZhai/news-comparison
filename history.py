@@ -53,6 +53,11 @@ ERAS = [
                    "once with every provider's description, by majority of 3 "
                    "passes; a parent's deals with other firms no longer count "
                    "for its subsidiary."),
+    ("2026-12-13", "Every provider at its standard single-pass tier (Linkup "
+                   "standard, Perplexity Agent fast, Exa auto); Tavily back at "
+                   "basic. Dates checked against the page, the archive and the "
+                   "URL, with confirmed misdates penalised. Exa scored on its "
+                   "own top 10 of the 20 results it returns."),
 ]
 
 # (table column / chart line, CSV provider names it covers), in colour-slot

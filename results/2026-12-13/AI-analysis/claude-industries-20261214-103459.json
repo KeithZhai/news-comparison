@@ -1,0 +1,1848 @@
+{
+  "query_type": "industries",
+  "providers": [
+    {
+      "label": "B",
+      "axes": {
+        "precision": {
+          "score": 7.5,
+          "evidence": [
+            "harness: 301/400 shown rows clean; 47 off-topic, 39 name-drop, 9 not-news, 3 bad URL, 1 on-target but flagged",
+            "CONSTRUCTION | Europe: 20 of 20 on-topic, e.g. 'Earnings call transcript: Instalco Q3 2026 margin gains' and 'EU clears Kesko's \u20ac1.2bn takeover of Br\u00f8drene Dahl'",
+            "Converter Foil | Northern America: weakest item, with about 9 OFF-TOPIC plus 5 NAME-DROP rows of 20, e.g. 'Novelis Produces First Coil' (can and auto sheet) and 'Solus ... Quebec Battery-Foil'",
+            "Molasses | Oceania: off-region rows such as 'Barbados offered technical help for white sugar production' and 'U.S. import ban on Canadian molasses', plus 2 market-report press releases",
+            "Header mkt-report 10 (2%) and not-news 0; PAPER | Northern Europe has 2 Arctic Paper BAD URL rows"
+          ],
+          "judge_score": 7
+        },
+        "coverage": {
+          "score": 10.0,
+          "evidence": [
+            "harness: 20/20 topics with a clean row; 0 answered only with false positives",
+            "Header answered: 20/20, with real on-topic stories in nearly every item",
+            "Hard items covered: LABORATORY | Africa ('Wallace Instruments Establishes First African Operation in C\u00f4te d'Ivoire') and Film | CN ('Hubei Jiayue ... USD 450m in four BOPP film lines')",
+            "Weakest coverage is Converter Foil | Northern America, where only a few rows (Reynolds Q3 transcript, Kibar West Virginia) fit the aluminium converter-foil sense"
+          ],
+          "judge_score": 9
+        },
+        "metadata_integrity": {
+          "score": 5.9,
+          "evidence": [
+            "harness: of 400 rows, 0 no-date (0%), 0 stale, 0 partial-date, 400 no-publisher (100%), 1 confirmed misdated",
+            "Header: no-publisher 400 (100%), but every row shows its domain, e.g. '(trans.info)' and '(packagingnews.com.au)'",
+            "Header: no-date 0, stale 1, misdated 1 (Mapei South Africa liquid plant, url 2026-07-28)"
+          ],
+          "judge_score": 6
+        },
+        "story_quality": {
+          "score": 6,
+          "evidence": [
+            "Most summaries carry specifics, e.g. Road Freight | Europe 'Ti's capacity index rose to 84.9' and Whey | Northern Europe 'WPC-80 ... trading at a little above \u20ac14,800 per tonne'",
+            "Film | CN summaries are largely in Chinese (e.g. '\u5fb7\u51a0\u65b0\u6750\u7b2c\u5341\u4e8c\u6761\u529f\u80fd\u6027BOPP\u751f\u4ea7\u7ebf\u5f00\u673a\u8bd5\u4ea7'), and PROFESSIONAL SERVICES | LATAM is mostly Spanish or Portuguese, which fails the English requirement",
+            "Some snippets are fragmentary scrapes with '...' gaps, e.g. the Saputo Q2 FY27 presentation text 'O U R S P E C I A L I Z E D'",
+            "No relevance score is returned"
+          ]
+        },
+        "trust": {
+          "score": 7,
+          "evidence": [
+            "harness: 1 of 400 rows (0.2%) carry a date that the page, the archive or the URL contradicts (1 of them stale articles dated as recent); trust capped at 9.6",
+            "Header: errors 0, misdated 1",
+            "PAPER | Northern Europe: Arctic Paper URLs contain the literal placeholder 'news.cision.com/arctic-paper/Index/b/47104/[URL%20to%20the%20release]', a suspicious malformed URL",
+            "LIQUIDS | Southern Africa: a comptrib.co.za 'Info Library' BAD URL row does not lead to the described consent-agreement story"
+          ],
+          "judge_score": 7
+        }
+      },
+      "verdict": "The most consistently on-topic, deep result set; its costs are a total absence of publisher names, substantial non-English content, and a few malformed URLs.",
+      "weighted": 7.46,
+      "final": 7.46,
+      "caps_applied": []
+    },
+    {
+      "label": "A",
+      "axes": {
+        "precision": {
+          "score": 4.0,
+          "evidence": [
+            "harness: 113/282 shown rows clean; 151 off-topic, 17 name-drop, 1 not-news, 0 bad URL, 0 on-target but flagged",
+            "PE Resins | US: 19 of 20 rows labelled OFF-TOPIC, e.g. 'BASF opens $1B MDI plant in Louisiana' and 'Wisner Baum Takes on Chlorpyrifos Manufacturers'; only 'LyondellBasell Profit Jumps as PE Prices Rebound' is on-topic",
+            "Packaging Boxes | IN: 18 of 20 off-topic, including Ball Corp aluminium can plant coverage repeated four times and 'Henkel opens new warehouse in Bengaluru'",
+            "Cheese, Cultures, Milk Powders | US: 14 of 20 labelled, e.g. 'Nestl\u00e9 Data Breach Investigation' and 'Tillamook teams with Rachel Antonoff for Grilled Cheese Skirts'",
+            "Strongest items: IT & TELECOM | Northern Africa ('Telecom Egypt Q3 2026 slides', 'Maroc Telecom Sales Up 5%') and Molasses | Oceania (2 of 2 Fiji Times cane stories) are mostly clean"
+          ],
+          "judge_score": 4
+        },
+        "coverage": {
+          "score": 7.5,
+          "evidence": [
+            "harness: 16/20 topics with a clean row; 1 answered only with false positives",
+            "Header answered: 17/20; Converter Foil | Northern America, Film | CN and LABORATORY | Africa returned no results",
+            "LIQUIDS | Southern Africa returned a single off-topic row ('TNPA concludes five terminal operator agreements'), so it has no real coverage",
+            "PE Resins | US and Packaging Boxes | IN each have only 1\u20132 on-topic rows out of 20"
+          ],
+          "judge_score": 6
+        },
+        "metadata_integrity": {
+          "score": 10.0,
+          "evidence": [
+            "harness: of 282 rows, 0 no-date (0%), 0 stale, 0 partial-date, 0 no-publisher (0%)",
+            "Header: no-date 0 (0%), stale 0 (0%), no-publisher 0 (0%), misdated 0",
+            "Publishers are named throughout, e.g. 'Construction News', 'ScanX News' and 'Fiji Times' rows"
+          ],
+          "judge_score": 10
+        },
+        "story_quality": {
+          "score": 5,
+          "evidence": [
+            "Many summaries only restate the headline, e.g. 'OHLA stock jumps 18 % on sale of Czech unit for \u20ac295 million to Vinci.' and 'Jyoti CNC Automation Q2FY27 Results: Standalone net profit up 46 % YoY.'",
+            "Good rows add figures, e.g. Paper | Northern Europe 'Mets\u00e4 Tissue Cancels Planned UK Tissue Mill' (240,000 tonnes capacity) and Berkeley Group (\u00a31,029.9m sales)",
+            "Lifeway Foods summary on app.moby.co carries promotional boilerplate: 'Our analysts just identified a stock with the potential to be the next Nvidia'",
+            "No relevance score is returned, so the caller cannot triage results"
+          ]
+        },
+        "trust": {
+          "score": 8,
+          "evidence": [
+            "Header: errors 0, misdated 0",
+            "CONSTRUCTION | Europe: the 'Vinci ... Backed A \u00a37 Billion Airport Expansion Plan' headline carries a summary about the OHLA \u017dS acquisition, so headline and body do not match",
+            "Several rows labelled 'Yahoo Finance' resolve to tikr.com or fool.com referral links, a mild source-attribution looseness"
+          ]
+        }
+      },
+      "verdict": "Clean metadata and named publishers, but roughly half of what it returns is wrong-segment corporate noise, and it returned nothing at all for three topics.",
+      "weighted": 6.35,
+      "final": 6.35,
+      "caps_applied": []
+    },
+    {
+      "label": "C",
+      "axes": {
+        "precision": {
+          "score": 2.9,
+          "evidence": [
+            "harness: 36/126 shown rows clean; 12 off-topic, 28 name-drop, 8 not-news, 0 bad URL, 42 on-target but flagged",
+            "Header no-date 68 (54%): undated rows such as 'European Construction Quarterly | Q2 2026 | Munich Strategy' cannot be confirmed as recent",
+            "CONVERTING AND FINISHING MACHINES | Southern Asia: 4 rows, of which 2 are OFF-TOPIC (UPM label factory, ROTOCON slitter), 1 is a market report and 1 is a Substack blog",
+            "LIQUIDS | Southern Africa: 3 of 5 are IndexBox or Reed Intelligence market-report pages, plus an off-topic Henkel talent profile",
+            "Stronger items: Road Freight | Europe ('EU tightens roadside checks for trucks and vans') and Whey | Northern Europe (FoodNavigator and DairyReporter whey-supply pieces) are largely on-topic"
+          ],
+          "judge_score": 5
+        },
+        "coverage": {
+          "score": 5.0,
+          "evidence": [
+            "harness: 15/20 topics with a clean row; 5 answered only with false positives",
+            "Header answered: 20/20, but depth is thin at 4\u201310 rows per item",
+            "Molasses | Oceania: all 5 rows are NAME-DROP (Flavorist roundups, CANEGROWERS price note)",
+            "LABORATORY | Africa: only 2 rows ('Complete Polymer Analysis by Anton Paar Southern Africa', Cape Times DNA backlog) are on-region"
+          ],
+          "judge_score": 7
+        },
+        "metadata_integrity": {
+          "score": 0.7,
+          "evidence": [
+            "harness: of 126 rows, 68 no-date (54%), 0 stale, 5 partial-date, 0 no-publisher (0%)",
+            "Header: no-date 68 (54%), which alone holds this axis at or below 3",
+            "Header: partial-date 5, e.g. HR SERVICES | Mid Atlantic '2026-12 (exact day not provided)', though no-publisher is 0"
+          ],
+          "judge_score": 2
+        },
+        "story_quality": {
+          "score": 8,
+          "evidence": [
+            "Most summaries add facts beyond the headline, e.g. CONSTRUCTION | Europe 'Gratte Brothers ... pre-tax profit of \u00a311.7 million' and PAPER 'Norske Skog ... up to NOK 850 million to rebuild PM6'",
+            "A minority admit thinness, e.g. IT & TELECOM 'The available source excerpt does not provide further details' (Algeria Trans-Saharan backbone)",
+            "PROFESSIONAL SERVICES | LATAM English-language sources (BNamericas, FinTech Futures) are summarised in Spanish, and Film | CN in Chinese",
+            "No relevance score is returned"
+          ]
+        },
+        "trust": {
+          "score": 7,
+          "evidence": [
+            "Header: errors 0, misdated 0",
+            "Summaries are provider-written paraphrases ('The supplied report says...'), so their facts are the provider's claims rather than source text",
+            "Logistics | Western Africa: 'An unnamed African logistics startup reportedly raised $12 million' is vaguely sourced, but there are no suspicious URLs"
+          ]
+        }
+      },
+      "verdict": "Writes excellent, fact-dense summaries over a small result set, but more than half its rows carry no date, which cripples its usability for recency-sensitive work.",
+      "weighted": 4.37,
+      "final": 4.37,
+      "caps_applied": [
+        "metadata_hard",
+        "precision"
+      ]
+    },
+    {
+      "label": "E",
+      "axes": {
+        "precision": {
+          "score": 7.3,
+          "evidence": [
+            "harness: 67/92 shown rows clean; 4 off-topic, 5 name-drop, 2 not-news, 10 bad URL, 4 on-target but flagged",
+            "Film | CN: clean BOPP/BOPET market coverage, e.g. 'China BOPP prices hit new high on cost push' (Mysteel) and 'BOPET film export in the first three quarters of 2026'",
+            "Misdated stale rows passed off as recent: Road Freight | Europe 'C.H. Robinson ... sell its European surface transportation business to sennder' (page 2024-08-05) and Packaging Boxes | IN corrugated pulp story (page 2021-03-11)",
+            "PROFESSIONAL SERVICES | LATAM: both rows are latinlawyer.com index pages (BAD URL / NOT-NEWS); PAPER | Northern Europe has 3 BAD URL index pages of 5"
+          ],
+          "judge_score": 7
+        },
+        "coverage": {
+          "score": 9.0,
+          "evidence": [
+            "harness: 19/20 topics with a clean row; 1 answered only with false positives",
+            "Header answered: 20/20, with real stories even for hard items, e.g. LABORATORY | Africa 'MECANMED delivers laboratory equipment to Midlands State University'",
+            "Thin items: HR SERVICES | Mid Atlantic has 2 rows (FEHB 2027 changes plus a name-drop), and PROFESSIONAL SERVICES | LATAM has no openable on-topic article"
+          ],
+          "judge_score": 8
+        },
+        "metadata_integrity": {
+          "score": 8.5,
+          "evidence": [
+            "harness: of 92 rows, 0 no-date (0%), 0 stale, 0 partial-date, 0 no-publisher (0%), 4 confirmed misdated",
+            "Header: no-date 0, no-publisher 0, stale 4 (4%), misdated 4",
+            "Publishers are named throughout, e.g. 'Reuters', 'USDA Agricultural Marketing Service' and 'The Fiji Times'"
+          ],
+          "judge_score": 8
+        },
+        "story_quality": {
+          "score": 8,
+          "evidence": [
+            "Specific, actionable summaries, e.g. SOLVENTS 'China's MEK price fell 26.30% in November ... RMB 6,866 per ton' and Molasses | Oceania '112,992 tonnes of sugar and 51,007 tonnes of molasses'",
+            "A minority admit thin content, e.g. EXTERNAL MANUFACTURING 'Specialty Coating Systems ... listing ... does not provide further details'",
+            "No relevance score is returned"
+          ]
+        },
+        "trust": {
+          "score": 3.5,
+          "evidence": [
+            "harness: 4 of 92 rows (4.3%) carry a date that the page, the archive or the URL contradicts (4 of them stale articles dated as recent); trust capped at 3.5",
+            "Header: misdated 4 (4%), errors 0; e.g. Converter Foil Novelis Bay Minette profile (archive 2022-08-10) dated 2026-11-27",
+            "Specific stories are attributed to index URLs, e.g. 'Mexico's Banco Compartamos issues social bonds' \u2192 latinlawyer.com/industry/financial-services and 'Sartori ... $47 Million' \u2192 cheesereporter.com topics page"
+          ],
+          "judge_score": 6
+        }
+      },
+      "verdict": "Compact, well-summarised and mostly on-target, but undermined by a handful of misdated old articles and stories pinned to index-page URLs.",
+      "weighted": 7.35,
+      "final": 4.0,
+      "caps_applied": [
+        "trust"
+      ]
+    },
+    {
+      "label": "D",
+      "axes": {
+        "precision": {
+          "score": 3.7,
+          "evidence": [
+            "harness: 133/361 shown rows clean; 35 off-topic, 39 name-drop, 75 not-news, 39 bad URL, 40 on-target but flagged",
+            "Header mkt-report 112 (31%): Molasses | Oceania has 13 of 15 market-report pages (e.g. 'Global Liquid Molasses Market 2026 by Manufacturers') and SOLVENTS has 13 of 19",
+            "PROFESSIONAL SERVICES | LATAM: about 12 latinlawyer.com tag, person or industry index pages flagged BAD URL or NOT-NEWS, e.g. 'Fernando Xavier in our news'",
+            "Packaging Boxes | IN: justdial.com product listings ('Packaging Box at Best Price') and ET topic pages; header not-news 11",
+            "Best item: PAPER | Northern Europe is mostly genuine UPM/Sappi JV and Sylvamo coverage ('UPM and Sappi JV unlikely to proceed')"
+          ],
+          "judge_score": 3
+        },
+        "coverage": {
+          "score": 10.0,
+          "evidence": [
+            "harness: 20/20 topics with a clean row; 0 answered only with false positives",
+            "Header answered: 20/20, and most items include some genuine news, e.g. IT & TELECOM 'Libya's O3 Group bets nearly $1bln'",
+            "Molasses | Oceania has only one real story ('Australian canegrowers demand ethanol mandate'), and LABORATORY | Africa only ~3"
+          ],
+          "judge_score": 7
+        },
+        "metadata_integrity": {
+          "score": 5.6,
+          "evidence": [
+            "harness: of 361 rows, 0 no-date (0%), 0 stale, 0 partial-date, 361 no-publisher (100%), 4 confirmed misdated",
+            "Header: no-publisher 361 (100%), stale 3, misdated 4; no-date 0",
+            "Domains are shown, e.g. '(indexbox.io)' and '(latinlawyer.com)'"
+          ],
+          "judge_score": 5
+        },
+        "story_quality": {
+          "score": 4,
+          "evidence": [
+            "Summaries are raw page scrapes that repeat the headline with '#' markup, e.g. 'Hapag-Lloyd opens Lom\u00e9 office ... # Hapag-Lloyd opens Lom\u00e9 office as West Africa network grows'",
+            "Navigation and listing text instead of a story, e.g. CONSTRUCTION 'BRG Building Solutions | market intelligence | Page 28 of 157'",
+            "Some rows do carry figures, e.g. Film | CN 'China's BOPET film exports rose 17.9% YoY to 716,000 tons'",
+            "No relevance score is returned"
+          ]
+        },
+        "trust": {
+          "score": 4,
+          "evidence": [
+            "harness: 4 of 361 rows (1.1%) carry a date that the page, the archive or the URL contradicts (3 of them stale articles dated as recent); trust capped at 8.3",
+            "Header misdated 4, e.g. Packaging Boxes | IN kraft-paper article (page 2026-10-10, presented as 2026-12-13) and Film | CN ssmeshfilters page (page 2024-09-13)",
+            "Specific dates are assigned to undated index pages such as 'Installatie & Bouw Vlaanderen' homepage and 'hrtechedge.com/category/employee-benefits/page/9/'",
+            "IT & TELECOM: etisalat\u2013Salesforce page shows 'Date: 2026-10-29' but is dated 2026-12-08, another fabricated-looking date"
+          ],
+          "judge_score": 4
+        }
+      },
+      "verdict": "Has broad nominal coverage, but its results are dominated by market-report landing pages, tag/archive URLs and questionable dates.",
+      "weighted": 5.33,
+      "final": 4.0,
+      "caps_applied": [
+        "trust"
+      ]
+    },
+    {
+      "label": "F",
+      "axes": {
+        "precision": {
+          "score": 0.2,
+          "evidence": [
+            "harness: 4/206 shown rows clean; 150 off-topic, 27 name-drop, 25 not-news, 0 bad URL, 0 on-target but flagged",
+            "Self-reported relevance: 81% of results scored below 0.2, and 9 items were answered with 106 articles it scored entirely below 0.2, e.g. Film | CN (20 articles, best 0.138) and HR SERVICES (20, best 0.118)",
+            "Film | CN: PitchBook PE articles and cinema stories ('Saudi Film Commission recognised', 'Avengers Studio AGBO') instead of BOPP/BOPET",
+            "PACKAGING | Oceania: 17+ Beauty Packaging rows such as 'Curology Partners with Dove Cameron'; HR SERVICES | Mid Atlantic is mostly InsuranceNewsNet stock-trade filings",
+            "Rare on-topic rows only, e.g. SOLVENTS 'Adperma's Haldia phenol-acetone plant' and 'MaserGrup uses M&A to add to pouch production'"
+          ],
+          "judge_score": 1
+        },
+        "coverage": {
+          "score": 0.0,
+          "evidence": [
+            "harness: 3/20 topics with a clean row; 17 answered only with false positives",
+            "Header answered: 20/20, but most items have zero on-topic articles: Converter Foil, Cheese US, Whey Northern Europe, Packaging Boxes IN and LIQUIDS are only market-report pages",
+            "Road Freight | Europe returns US truckload content (FleetOwner 'Spot rates remain flat for a second week'); PROFESSIONAL SERVICES | LATAM returns a single 'Deloitte 2027 Insurance Outlook' row"
+          ],
+          "judge_score": 2
+        },
+        "metadata_integrity": {
+          "score": 5.4,
+          "evidence": [
+            "harness: of 206 rows, 3 no-date (1%), 0 stale, 0 partial-date, 206 no-publisher (100%), 2 confirmed misdated",
+            "Header: no-publisher 206 (100%), no-date 3 (1%), stale 2, misdated 2",
+            "The undated rows are Facebook posts under PE Resins | US, e.g. 'Sourcing recycled HDPE for SS1 and SS2 black bag production'"
+          ],
+          "judge_score": 5
+        },
+        "story_quality": {
+          "score": 2,
+          "evidence": [
+            "Beauty Packaging rows carry boilerplate: 'Subscribe Now. Subscribe to Beauty Packaging Magazine for the latest trends'",
+            "InsuranceNewsNet rows carry paywall notices: 'This article is available to Insider Pro subscribers only'",
+            "IndexBox rows carry table-of-contents text: '1. MARKET SIZE: HISTORICAL DATA (2012\u20132025) AND FORECAST'"
+          ]
+        },
+        "trust": {
+          "score": 5,
+          "evidence": [
+            "harness: 2 of 206 rows (1.0%) carry a date that the page, the archive or the URL contradicts (2 of them stale articles dated as recent); trust capped at 8.5",
+            "Header: errors 0, misdated 2, e.g. PAPER 'McKinsey Technology Trends Outlook' (archive 2025-10-31) and the Fortune Business Insights conduit report (archive 2019-12-16)",
+            "Header dup 8 (4%): the same Norck press release appears three times and the ScienceDaily sweetener study twice under different URL forms",
+            "No fabricated URLs, but it knowingly ships results it scored as near-irrelevant"
+          ],
+          "judge_score": 5
+        }
+      },
+      "verdict": "Returns mostly irrelevant feed filler that its own scores mark as weak, with boilerplate summaries and almost no usable industry coverage.",
+      "weighted": 1.93,
+      "final": 1.93,
+      "caps_applied": [
+        "precision"
+      ]
+    }
+  ],
+  "ranking": [
+    "B",
+    "A",
+    "C",
+    "E",
+    "D",
+    "F"
+  ],
+  "spelling_variants": [],
+  "self_reported_scores": {
+    "A": {
+      "total": 282,
+      "scored": 0,
+      "median": null,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weak": 0,
+      "weak_items": []
+    },
+    "B": {
+      "total": 400,
+      "scored": 0,
+      "median": null,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weak": 0,
+      "weak_items": []
+    },
+    "C": {
+      "total": 126,
+      "scored": 0,
+      "median": null,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weak": 0,
+      "weak_items": []
+    },
+    "D": {
+      "total": 361,
+      "scored": 0,
+      "median": null,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weak": 0,
+      "weak_items": []
+    },
+    "E": {
+      "total": 92,
+      "scored": 0,
+      "median": null,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weak": 0,
+      "weak_items": []
+    },
+    "F": {
+      "total": 206,
+      "scored": 206,
+      "median": 0.080285593,
+      "bands": [
+        139,
+        27,
+        20,
+        18,
+        2
+      ],
+      "weak": 166,
+      "weak_items": [
+        [
+          "Film | CN (intent: BOPP Film, BOPET, PE Film)",
+          20,
+          0.13753247
+        ],
+        [
+          "HR SERVICES | Mid Atlantic (intent: CORPORATE SOCIAL RESPONSIBILITY (CSR), EMPLOYEE HEALTH INSURANCE, FLEET MANAGEMENT)",
+          20,
+          0.11818139
+        ],
+        [
+          "LABORATORY | Africa (intent: LAB EQUIPMENT MAINTENANCE AND REPAIR, POLYMER CHARACTERIZATION, THERMAL ANALYSIS)",
+          20,
+          0.12517227
+        ],
+        [
+          "PACKAGING | Oceania (intent: BAGS, BOXES, CORRUGATED)",
+          20,
+          0.15895613
+        ],
+        [
+          "Molasses | Oceania (intent: Sugar & Sweeteners)",
+          20,
+          0.13811268
+        ],
+        [
+          "PAPER | Northern Europe",
+          3,
+          0.025760558
+        ],
+        [
+          "IT & TELECOM | Northern Africa (intent: IT HARDWARE, IT NETWORK & TELECOM, IT SERVICES, IT SOFTWARE)",
+          1,
+          0.07369627
+        ],
+        [
+          "LOGISTICS | Western Africa (intent: AIR FREIGHT, DELIVERY FLEET, OCEAN FREIGHT)",
+          1,
+          0.14199378
+        ],
+        [
+          "PROFESSIONAL SERVICES | LATAM (intent: CONSULTING, FINANCIAL SERVICES, LEGAL SERVICES)",
+          1,
+          0.064771704
+        ]
+      ]
+    }
+  },
+  "row_label_metrics": {
+    "A": {
+      "precision": 4.0,
+      "coverage": 7.5,
+      "universe": 20,
+      "answered": 16,
+      "padded": [
+        {
+          "item": "LIQUIDS | Southern Africa (intent: Adhesives, Inks, Solvents)",
+          "rows": 1,
+          "about": [
+            "Richards Bay port liquid bulk terminal infrastructure"
+          ]
+        }
+      ],
+      "control_hits": [],
+      "control_rows": 0,
+      "labelled_rows": 282,
+      "per_item": {
+        "CONSTRUCTION | Europe (intent: BUILDING CONSTRUCTION, ELECTRICAL INSTALLATION, HVAC INSTALLATION)": {
+          "clean": 7,
+          "labelled": 20
+        },
+        "CONVERTING AND FINISHING MACHINES | Southern Asia (intent: BLENDER EQUIPMENT, CNC MACHINING CENTERS, CONVERTING LINES/MACHINES)": {
+          "clean": 5,
+          "labelled": 11
+        },
+        "Cheese, Cultures, Milk Powders | US (intent: Food Ingredients)": {
+          "clean": 5,
+          "labelled": 20
+        },
+        "Converter Foil | Northern America (intent: Aluminium)": {
+          "clean": 0,
+          "labelled": 0
+        },
+        "EXTERNAL MANUFACTURING / TOLLING | Northern America (intent: ASSEMBLY SERVICES, METALIZATION SERVICES, POUCHING/BAGGING SERVICES)": {
+          "clean": 8,
+          "labelled": 20
+        },
+        "Film | CN (intent: BOPP Film, BOPET, PE Film)": {
+          "clean": 0,
+          "labelled": 0
+        },
+        "HR SERVICES | Mid Atlantic (intent: CORPORATE SOCIAL RESPONSIBILITY (CSR), EMPLOYEE HEALTH INSURANCE, FLEET MANAGEMENT)": {
+          "clean": 2,
+          "labelled": 20
+        },
+        "IT & TELECOM | Northern Africa (intent: IT HARDWARE, IT NETWORK & TELECOM, IT SERVICES, IT SOFTWARE)": {
+          "clean": 14,
+          "labelled": 19
+        },
+        "LABORATORY | Africa (intent: LAB EQUIPMENT MAINTENANCE AND REPAIR, POLYMER CHARACTERIZATION, THERMAL ANALYSIS)": {
+          "clean": 0,
+          "labelled": 0
+        },
+        "LIQUIDS | Southern Africa (intent: Adhesives, Inks, Solvents)": {
+          "clean": 0,
+          "labelled": 1
+        },
+        "LOGISTICS | Western Africa (intent: AIR FREIGHT, DELIVERY FLEET, OCEAN FREIGHT)": {
+          "clean": 7,
+          "labelled": 20
+        },
+        "Molasses | Oceania (intent: Sugar & Sweeteners)": {
+          "clean": 2,
+          "labelled": 2
+        },
+        "PACKAGING | Oceania (intent: BAGS, BOXES, CORRUGATED)": {
+          "clean": 12,
+          "labelled": 20
+        },
+        "PAPER | Northern Europe": {
+          "clean": 13,
+          "labelled": 20
+        },
+        "PE Resins | US (intent: Elastomer, HDPE Bio, LDPE C4)": {
+          "clean": 1,
+          "labelled": 20
+        },
+        "PROFESSIONAL SERVICES | LATAM (intent: CONSULTING, FINANCIAL SERVICES, LEGAL SERVICES)": {
+          "clean": 14,
+          "labelled": 20
+        },
+        "Packaging Boxes | IN (intent: Carton Boxes, Metal Boxes, Plastic Boxes)": {
+          "clean": 2,
+          "labelled": 20
+        },
+        "Road Freight | Europe (intent: Flatbed Truckload, Less than Truckload (LTL), Tanker Truckings)": {
+          "clean": 8,
+          "labelled": 20
+        },
+        "SOLVENTS |  (intent: Ethyl Acetate, Acetone, MEK)": {
+          "clean": 8,
+          "labelled": 20
+        },
+        "Whey Ingredients | Northern Europe (intent: Dairy Inputs)": {
+          "clean": 5,
+          "labelled": 9
+        }
+      },
+      "useful": 3,
+      "metadata": 10.0,
+      "meta_rows": 282,
+      "no_date": 0,
+      "stale": 0,
+      "partial_date": 0,
+      "no_publisher": 0,
+      "misdated": 0,
+      "misdated_stale": 0,
+      "date_checked": 177,
+      "trust_ceiling": null,
+      "misdated_examples": [],
+      "on_target": 113,
+      "name_drop": 17,
+      "wrong_entity": 151,
+      "not_news": 1,
+      "bad_url": 0,
+      "clean": 113,
+      "flagged": 0,
+      "unlabelled": 0,
+      "split": 34
+    },
+    "B": {
+      "precision": 7.5,
+      "coverage": 10.0,
+      "universe": 20,
+      "answered": 20,
+      "padded": [],
+      "control_hits": [],
+      "control_rows": 0,
+      "labelled_rows": 400,
+      "per_item": {
+        "CONSTRUCTION | Europe (intent: BUILDING CONSTRUCTION, ELECTRICAL INSTALLATION, HVAC INSTALLATION)": {
+          "clean": 20,
+          "labelled": 20
+        },
+        "CONVERTING AND FINISHING MACHINES | Southern Asia (intent: BLENDER EQUIPMENT, CNC MACHINING CENTERS, CONVERTING LINES/MACHINES)": {
+          "clean": 13,
+          "labelled": 20
+        },
+        "Cheese, Cultures, Milk Powders | US (intent: Food Ingredients)": {
+          "clean": 17,
+          "labelled": 20
+        },
+        "Converter Foil | Northern America (intent: Aluminium)": {
+          "clean": 5,
+          "labelled": 20
+        },
+        "EXTERNAL MANUFACTURING / TOLLING | Northern America (intent: ASSEMBLY SERVICES, METALIZATION SERVICES, POUCHING/BAGGING SERVICES)": {
+          "clean": 10,
+          "labelled": 20
+        },
+        "Film | CN (intent: BOPP Film, BOPET, PE Film)": {
+          "clean": 18,
+          "labelled": 20
+        },
+        "HR SERVICES | Mid Atlantic (intent: CORPORATE SOCIAL RESPONSIBILITY (CSR), EMPLOYEE HEALTH INSURANCE, FLEET MANAGEMENT)": {
+          "clean": 13,
+          "labelled": 20
+        },
+        "IT & TELECOM | Northern Africa (intent: IT HARDWARE, IT NETWORK & TELECOM, IT SERVICES, IT SOFTWARE)": {
+          "clean": 19,
+          "labelled": 20
+        },
+        "LABORATORY | Africa (intent: LAB EQUIPMENT MAINTENANCE AND REPAIR, POLYMER CHARACTERIZATION, THERMAL ANALYSIS)": {
+          "clean": 18,
+          "labelled": 20
+        },
+        "LIQUIDS | Southern Africa (intent: Adhesives, Inks, Solvents)": {
+          "clean": 8,
+          "labelled": 20
+        },
+        "LOGISTICS | Western Africa (intent: AIR FREIGHT, DELIVERY FLEET, OCEAN FREIGHT)": {
+          "clean": 16,
+          "labelled": 20
+        },
+        "Molasses | Oceania (intent: Sugar & Sweeteners)": {
+          "clean": 8,
+          "labelled": 20
+        },
+        "PACKAGING | Oceania (intent: BAGS, BOXES, CORRUGATED)": {
+          "clean": 20,
+          "labelled": 20
+        },
+        "PAPER | Northern Europe": {
+          "clean": 18,
+          "labelled": 20
+        },
+        "PE Resins | US (intent: Elastomer, HDPE Bio, LDPE C4)": {
+          "clean": 14,
+          "labelled": 20
+        },
+        "PROFESSIONAL SERVICES | LATAM (intent: CONSULTING, FINANCIAL SERVICES, LEGAL SERVICES)": {
+          "clean": 18,
+          "labelled": 20
+        },
+        "Packaging Boxes | IN (intent: Carton Boxes, Metal Boxes, Plastic Boxes)": {
+          "clean": 15,
+          "labelled": 20
+        },
+        "Road Freight | Europe (intent: Flatbed Truckload, Less than Truckload (LTL), Tanker Truckings)": {
+          "clean": 19,
+          "labelled": 20
+        },
+        "SOLVENTS |  (intent: Ethyl Acetate, Acetone, MEK)": {
+          "clean": 19,
+          "labelled": 20
+        },
+        "Whey Ingredients | Northern Europe (intent: Dairy Inputs)": {
+          "clean": 13,
+          "labelled": 20
+        }
+      },
+      "useful": 13,
+      "metadata": 5.9,
+      "meta_rows": 400,
+      "no_date": 0,
+      "stale": 0,
+      "partial_date": 0,
+      "no_publisher": 400,
+      "misdated": 1,
+      "misdated_stale": 1,
+      "date_checked": 211,
+      "trust_ceiling": 9.6,
+      "misdated_examples": [
+        {
+          "item": "LIQUIDS | Southern Africa",
+          "headline": "Mapei South Africa Commissions New Liquid Plant in Germiston, Gauteng | Mapei",
+          "provider_date": "2026-11-20T10:53:02.000Z",
+          "evidence": "url 2026-07-28",
+          "url": "https://www.mapei.com/za/en/news-and-events/event-detail/2026/07/28/mapei-south-africa-commissions-new-liquid-plant-in-germiston--gauteng",
+          "stale": true
+        }
+      ],
+      "on_target": 302,
+      "name_drop": 39,
+      "wrong_entity": 47,
+      "not_news": 9,
+      "bad_url": 3,
+      "clean": 301,
+      "flagged": 1,
+      "unlabelled": 0,
+      "split": 40
+    },
+    "C": {
+      "precision": 2.9,
+      "coverage": 5.0,
+      "universe": 20,
+      "answered": 15,
+      "padded": [
+        {
+          "item": "CONVERTING AND FINISHING MACHINES | Southern Asia (intent: BLENDER EQUIPMENT, CNC MACHINING CENTERS, CONVERTING LINES/MACHINES)",
+          "rows": 4,
+          "about": [
+            "ROTOCON label slitting machine launch, no South Asia link",
+            "UPM label materials factory in India"
+          ]
+        },
+        {
+          "item": "Converter Foil | Northern America (intent: Aluminium)",
+          "rows": 5,
+          "about": [
+            "Canada tariff remission on aluminium wire and extrusions",
+            "Canadian funding for Rio Tinto smelting and billet casting"
+          ]
+        },
+        {
+          "item": "Molasses | Oceania (intent: Sugar & Sweeteners)",
+          "rows": 5,
+          "about": []
+        },
+        {
+          "item": "PROFESSIONAL SERVICES | LATAM (intent: CONSULTING, FINANCIAL SERVICES, LEGAL SERVICES)",
+          "rows": 6,
+          "about": [
+            "Peru informal mining regulation"
+          ]
+        },
+        {
+          "item": "Packaging Boxes | IN (intent: Carton Boxes, Metal Boxes, Plastic Boxes)",
+          "rows": 8,
+          "about": []
+        }
+      ],
+      "control_hits": [],
+      "control_rows": 0,
+      "labelled_rows": 126,
+      "per_item": {
+        "CONSTRUCTION | Europe (intent: BUILDING CONSTRUCTION, ELECTRICAL INSTALLATION, HVAC INSTALLATION)": {
+          "clean": 5,
+          "labelled": 9
+        },
+        "CONVERTING AND FINISHING MACHINES | Southern Asia (intent: BLENDER EQUIPMENT, CNC MACHINING CENTERS, CONVERTING LINES/MACHINES)": {
+          "clean": 0,
+          "labelled": 4
+        },
+        "Cheese, Cultures, Milk Powders | US (intent: Food Ingredients)": {
+          "clean": 3,
+          "labelled": 10
+        },
+        "Converter Foil | Northern America (intent: Aluminium)": {
+          "clean": 0,
+          "labelled": 5
+        },
+        "EXTERNAL MANUFACTURING / TOLLING | Northern America (intent: ASSEMBLY SERVICES, METALIZATION SERVICES, POUCHING/BAGGING SERVICES)": {
+          "clean": 1,
+          "labelled": 5
+        },
+        "Film | CN (intent: BOPP Film, BOPET, PE Film)": {
+          "clean": 2,
+          "labelled": 5
+        },
+        "HR SERVICES | Mid Atlantic (intent: CORPORATE SOCIAL RESPONSIBILITY (CSR), EMPLOYEE HEALTH INSURANCE, FLEET MANAGEMENT)": {
+          "clean": 2,
+          "labelled": 8
+        },
+        "IT & TELECOM | Northern Africa (intent: IT HARDWARE, IT NETWORK & TELECOM, IT SERVICES, IT SOFTWARE)": {
+          "clean": 3,
+          "labelled": 7
+        },
+        "LABORATORY | Africa (intent: LAB EQUIPMENT MAINTENANCE AND REPAIR, POLYMER CHARACTERIZATION, THERMAL ANALYSIS)": {
+          "clean": 2,
+          "labelled": 4
+        },
+        "LIQUIDS | Southern Africa (intent: Adhesives, Inks, Solvents)": {
+          "clean": 1,
+          "labelled": 5
+        },
+        "LOGISTICS | Western Africa (intent: AIR FREIGHT, DELIVERY FLEET, OCEAN FREIGHT)": {
+          "clean": 3,
+          "labelled": 8
+        },
+        "Molasses | Oceania (intent: Sugar & Sweeteners)": {
+          "clean": 0,
+          "labelled": 5
+        },
+        "PACKAGING | Oceania (intent: BAGS, BOXES, CORRUGATED)": {
+          "clean": 1,
+          "labelled": 6
+        },
+        "PAPER | Northern Europe": {
+          "clean": 3,
+          "labelled": 6
+        },
+        "PE Resins | US (intent: Elastomer, HDPE Bio, LDPE C4)": {
+          "clean": 2,
+          "labelled": 6
+        },
+        "PROFESSIONAL SERVICES | LATAM (intent: CONSULTING, FINANCIAL SERVICES, LEGAL SERVICES)": {
+          "clean": 0,
+          "labelled": 6
+        },
+        "Packaging Boxes | IN (intent: Carton Boxes, Metal Boxes, Plastic Boxes)": {
+          "clean": 0,
+          "labelled": 8
+        },
+        "Road Freight | Europe (intent: Flatbed Truckload, Less than Truckload (LTL), Tanker Truckings)": {
+          "clean": 5,
+          "labelled": 10
+        },
+        "SOLVENTS |  (intent: Ethyl Acetate, Acetone, MEK)": {
+          "clean": 1,
+          "labelled": 4
+        },
+        "Whey Ingredients | Northern Europe (intent: Dairy Inputs)": {
+          "clean": 2,
+          "labelled": 5
+        }
+      },
+      "useful": 0,
+      "metadata": 0.7,
+      "meta_rows": 126,
+      "no_date": 68,
+      "stale": 0,
+      "partial_date": 5,
+      "no_publisher": 0,
+      "misdated": 0,
+      "misdated_stale": 0,
+      "date_checked": 46,
+      "trust_ceiling": null,
+      "misdated_examples": [],
+      "on_target": 78,
+      "name_drop": 28,
+      "wrong_entity": 12,
+      "not_news": 8,
+      "bad_url": 0,
+      "clean": 36,
+      "flagged": 42,
+      "unlabelled": 0,
+      "split": 17
+    },
+    "D": {
+      "precision": 3.7,
+      "coverage": 10.0,
+      "universe": 20,
+      "answered": 20,
+      "padded": [],
+      "control_hits": [],
+      "control_rows": 0,
+      "labelled_rows": 361,
+      "per_item": {
+        "CONSTRUCTION | Europe (intent: BUILDING CONSTRUCTION, ELECTRICAL INSTALLATION, HVAC INSTALLATION)": {
+          "clean": 4,
+          "labelled": 20
+        },
+        "CONVERTING AND FINISHING MACHINES | Southern Asia (intent: BLENDER EQUIPMENT, CNC MACHINING CENTERS, CONVERTING LINES/MACHINES)": {
+          "clean": 3,
+          "labelled": 20
+        },
+        "Cheese, Cultures, Milk Powders | US (intent: Food Ingredients)": {
+          "clean": 10,
+          "labelled": 18
+        },
+        "Converter Foil | Northern America (intent: Aluminium)": {
+          "clean": 5,
+          "labelled": 17
+        },
+        "EXTERNAL MANUFACTURING / TOLLING | Northern America (intent: ASSEMBLY SERVICES, METALIZATION SERVICES, POUCHING/BAGGING SERVICES)": {
+          "clean": 2,
+          "labelled": 19
+        },
+        "Film | CN (intent: BOPP Film, BOPET, PE Film)": {
+          "clean": 2,
+          "labelled": 13
+        },
+        "HR SERVICES | Mid Atlantic (intent: CORPORATE SOCIAL RESPONSIBILITY (CSR), EMPLOYEE HEALTH INSURANCE, FLEET MANAGEMENT)": {
+          "clean": 2,
+          "labelled": 18
+        },
+        "IT & TELECOM | Northern Africa (intent: IT HARDWARE, IT NETWORK & TELECOM, IT SERVICES, IT SOFTWARE)": {
+          "clean": 16,
+          "labelled": 20
+        },
+        "LABORATORY | Africa (intent: LAB EQUIPMENT MAINTENANCE AND REPAIR, POLYMER CHARACTERIZATION, THERMAL ANALYSIS)": {
+          "clean": 3,
+          "labelled": 16
+        },
+        "LIQUIDS | Southern Africa (intent: Adhesives, Inks, Solvents)": {
+          "clean": 6,
+          "labelled": 18
+        },
+        "LOGISTICS | Western Africa (intent: AIR FREIGHT, DELIVERY FLEET, OCEAN FREIGHT)": {
+          "clean": 9,
+          "labelled": 18
+        },
+        "Molasses | Oceania (intent: Sugar & Sweeteners)": {
+          "clean": 1,
+          "labelled": 15
+        },
+        "PACKAGING | Oceania (intent: BAGS, BOXES, CORRUGATED)": {
+          "clean": 10,
+          "labelled": 19
+        },
+        "PAPER | Northern Europe": {
+          "clean": 13,
+          "labelled": 19
+        },
+        "PE Resins | US (intent: Elastomer, HDPE Bio, LDPE C4)": {
+          "clean": 8,
+          "labelled": 19
+        },
+        "PROFESSIONAL SERVICES | LATAM (intent: CONSULTING, FINANCIAL SERVICES, LEGAL SERVICES)": {
+          "clean": 7,
+          "labelled": 19
+        },
+        "Packaging Boxes | IN (intent: Carton Boxes, Metal Boxes, Plastic Boxes)": {
+          "clean": 7,
+          "labelled": 19
+        },
+        "Road Freight | Europe (intent: Flatbed Truckload, Less than Truckload (LTL), Tanker Truckings)": {
+          "clean": 12,
+          "labelled": 17
+        },
+        "SOLVENTS |  (intent: Ethyl Acetate, Acetone, MEK)": {
+          "clean": 5,
+          "labelled": 19
+        },
+        "Whey Ingredients | Northern Europe (intent: Dairy Inputs)": {
+          "clean": 8,
+          "labelled": 18
+        }
+      },
+      "useful": 3,
+      "metadata": 5.6,
+      "meta_rows": 361,
+      "no_date": 0,
+      "stale": 0,
+      "partial_date": 0,
+      "no_publisher": 361,
+      "misdated": 4,
+      "misdated_stale": 3,
+      "date_checked": 196,
+      "trust_ceiling": 8.3,
+      "misdated_examples": [
+        {
+          "item": "Packaging Boxes | IN",
+          "headline": "Why are Kraft paper prices rising in India? Corrugated box makers face 25% cost surge",
+          "provider_date": "2026-12-13",
+          "evidence": "page 2026-10-10",
+          "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/paper-/-wood-/-glass/-plastic/-marbles/why-are-kraft-paper-prices-rising-in-india-corrugated-box-makers-face-25-cost-surge/printarticle/134852347.cms",
+          "stale": false
+        },
+        {
+          "item": "Packaging Boxes | IN",
+          "headline": "Corrugated box manufacturers warn of severe cost surge, call for price revision and policy support - The Economic Times",
+          "provider_date": "2026-11-20",
+          "evidence": "page 2026-04-16",
+          "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/packaging/corrugated-box-manufacturers-warn-of-severe-cost-surge-call-for-price-revision-and-policy-support/printarticle/130307789.cms",
+          "stale": true
+        },
+        {
+          "item": "Film | CN",
+          "headline": "Current situation and trend of China's plastic film industry | Weifang Bright Master And",
+          "provider_date": "2026-11-11",
+          "evidence": "page 2024-09-13",
+          "url": "https://www.ssmeshfilters.com/cuu5a5p-metalized-films/news/current-situation-and-trend-of-china-s-plastic-film-industry-uu9fwp.html",
+          "stale": true
+        },
+        {
+          "item": "PACKAGING | Oceania",
+          "headline": "Australia and Oceania - Uncoated Kraft Liner - Market ...",
+          "provider_date": "2026-09-23",
+          "evidence": "archive 2023-04-02",
+          "url": "https://www.indexbox.io/store/australia-and-oceania-uncoated-kraft-liner-market-analysis-forecast-size-trends-and-insights/",
+          "stale": true
+        }
+      ],
+      "on_target": 173,
+      "name_drop": 39,
+      "wrong_entity": 35,
+      "not_news": 75,
+      "bad_url": 39,
+      "clean": 133,
+      "flagged": 40,
+      "unlabelled": 0,
+      "split": 35
+    },
+    "E": {
+      "precision": 7.3,
+      "coverage": 9.0,
+      "universe": 20,
+      "answered": 19,
+      "padded": [
+        {
+          "item": "PROFESSIONAL SERVICES | LATAM (intent: CONSULTING, FINANCIAL SERVICES, LEGAL SERVICES)",
+          "rows": 2,
+          "about": []
+        }
+      ],
+      "control_hits": [],
+      "control_rows": 0,
+      "labelled_rows": 92,
+      "per_item": {
+        "CONSTRUCTION | Europe (intent: BUILDING CONSTRUCTION, ELECTRICAL INSTALLATION, HVAC INSTALLATION)": {
+          "clean": 7,
+          "labelled": 7
+        },
+        "CONVERTING AND FINISHING MACHINES | Southern Asia (intent: BLENDER EQUIPMENT, CNC MACHINING CENTERS, CONVERTING LINES/MACHINES)": {
+          "clean": 6,
+          "labelled": 7
+        },
+        "Cheese, Cultures, Milk Powders | US (intent: Food Ingredients)": {
+          "clean": 3,
+          "labelled": 5
+        },
+        "Converter Foil | Northern America (intent: Aluminium)": {
+          "clean": 3,
+          "labelled": 7
+        },
+        "EXTERNAL MANUFACTURING / TOLLING | Northern America (intent: ASSEMBLY SERVICES, METALIZATION SERVICES, POUCHING/BAGGING SERVICES)": {
+          "clean": 5,
+          "labelled": 6
+        },
+        "Film | CN (intent: BOPP Film, BOPET, PE Film)": {
+          "clean": 6,
+          "labelled": 7
+        },
+        "HR SERVICES | Mid Atlantic (intent: CORPORATE SOCIAL RESPONSIBILITY (CSR), EMPLOYEE HEALTH INSURANCE, FLEET MANAGEMENT)": {
+          "clean": 1,
+          "labelled": 2
+        },
+        "IT & TELECOM | Northern Africa (intent: IT HARDWARE, IT NETWORK & TELECOM, IT SERVICES, IT SOFTWARE)": {
+          "clean": 4,
+          "labelled": 4
+        },
+        "LABORATORY | Africa (intent: LAB EQUIPMENT MAINTENANCE AND REPAIR, POLYMER CHARACTERIZATION, THERMAL ANALYSIS)": {
+          "clean": 3,
+          "labelled": 3
+        },
+        "LIQUIDS | Southern Africa (intent: Adhesives, Inks, Solvents)": {
+          "clean": 2,
+          "labelled": 3
+        },
+        "LOGISTICS | Western Africa (intent: AIR FREIGHT, DELIVERY FLEET, OCEAN FREIGHT)": {
+          "clean": 3,
+          "labelled": 3
+        },
+        "Molasses | Oceania (intent: Sugar & Sweeteners)": {
+          "clean": 4,
+          "labelled": 5
+        },
+        "PACKAGING | Oceania (intent: BAGS, BOXES, CORRUGATED)": {
+          "clean": 2,
+          "labelled": 4
+        },
+        "PAPER | Northern Europe": {
+          "clean": 1,
+          "labelled": 5
+        },
+        "PE Resins | US (intent: Elastomer, HDPE Bio, LDPE C4)": {
+          "clean": 3,
+          "labelled": 4
+        },
+        "PROFESSIONAL SERVICES | LATAM (intent: CONSULTING, FINANCIAL SERVICES, LEGAL SERVICES)": {
+          "clean": 0,
+          "labelled": 2
+        },
+        "Packaging Boxes | IN (intent: Carton Boxes, Metal Boxes, Plastic Boxes)": {
+          "clean": 2,
+          "labelled": 3
+        },
+        "Road Freight | Europe (intent: Flatbed Truckload, Less than Truckload (LTL), Tanker Truckings)": {
+          "clean": 4,
+          "labelled": 5
+        },
+        "SOLVENTS |  (intent: Ethyl Acetate, Acetone, MEK)": {
+          "clean": 4,
+          "labelled": 4
+        },
+        "Whey Ingredients | Northern Europe (intent: Dairy Inputs)": {
+          "clean": 4,
+          "labelled": 6
+        }
+      },
+      "useful": 14,
+      "metadata": 8.5,
+      "meta_rows": 92,
+      "no_date": 0,
+      "stale": 0,
+      "partial_date": 0,
+      "no_publisher": 0,
+      "misdated": 4,
+      "misdated_stale": 4,
+      "date_checked": 50,
+      "trust_ceiling": 3.5,
+      "misdated_examples": [
+        {
+          "item": "Packaging Boxes | IN",
+          "headline": "Corrugated box industry faces raw material crisis due to export of pulp to China",
+          "provider_date": "2026-12-13",
+          "evidence": "page 2021-03-11",
+          "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/packaging/corrugated-box-industry-faces-raw-material-crisis-due-to-export-of-pulp-to-china/printarticle/81443963.cms",
+          "stale": true
+        },
+        {
+          "item": "Road Freight | Europe",
+          "headline": "C.H. Robinson announces agreement to sell its European surface transportation business to sennder Technologies GmbH",
+          "provider_date": "2026-12-11",
+          "evidence": "page 2024-08-05",
+          "url": "https://www.freshplaza.com/north-america/article/9646769/c-h-robinson-announces-agreement-to-sell-its-european-surface-transportation-business-to-sennder-technologies-gmbh/",
+          "stale": true
+        },
+        {
+          "item": "Converter Foil | Northern America",
+          "headline": "Novelis Aluminium Recycling and Rolling Plant, Bay Minette, US",
+          "provider_date": "2026-11-27",
+          "evidence": "archive 2022-08-10",
+          "url": "https://www.packaging-gateway.com/projects/novelis-aluminium-recycling-and-rolling-plant-bay-minette-us/",
+          "stale": true
+        },
+        {
+          "item": "PACKAGING | Oceania",
+          "headline": "Sale agreed for Pro-Pac regional packaging operations",
+          "provider_date": "2026-12-11",
+          "evidence": "page 2026-01-23",
+          "url": "https://www.freshplaza.com/oceania/article/9804211/sale-agreed-for-pro-pac-regional-packaging-operations/",
+          "stale": true
+        }
+      ],
+      "on_target": 71,
+      "name_drop": 5,
+      "wrong_entity": 4,
+      "not_news": 2,
+      "bad_url": 10,
+      "clean": 67,
+      "flagged": 4,
+      "unlabelled": 0,
+      "split": 8
+    },
+    "F": {
+      "precision": 0.2,
+      "coverage": 0.0,
+      "universe": 20,
+      "answered": 3,
+      "padded": [
+        {
+          "item": "CONSTRUCTION | Europe (intent: BUILDING CONSTRUCTION, ELECTRICAL INSTALLATION, HVAC INSTALLATION)",
+          "rows": 2,
+          "about": [
+            "US engineering and construction outlook"
+          ]
+        },
+        {
+          "item": "CONVERTING AND FINISHING MACHINES | Southern Asia (intent: BLENDER EQUIPMENT, CNC MACHINING CENTERS, CONVERTING LINES/MACHINES)",
+          "rows": 20,
+          "about": [
+            "AI CAM software product launch",
+            "Caron Engineering connected cell at a US trade show",
+            "Chinese precision hardware supplier upgrading CNC equipment",
+            "Italian machining equipment showcase, no South Asia link"
+          ]
+        },
+        {
+          "item": "Cheese, Cultures, Milk Powders | US (intent: Food Ingredients)",
+          "rows": 3,
+          "about": [
+            "IDFA ice cream celebration event"
+          ]
+        },
+        {
+          "item": "Converter Foil | Northern America (intent: Aluminium)",
+          "rows": 3,
+          "about": []
+        },
+        {
+          "item": "Film | CN (intent: BOPP Film, BOPET, PE Film)",
+          "rows": 20,
+          "about": [
+            "Advent private equity fundraise",
+            "Americas chemicals weekly news summary",
+            "Blackstone private markets evergreen funds",
+            "European private equity dealmaking"
+          ]
+        },
+        {
+          "item": "HR SERVICES | Mid Atlantic (intent: CORPORATE SOCIAL RESPONSIBILITY (CSR), EMPLOYEE HEALTH INSURANCE, FLEET MANAGEMENT)",
+          "rows": 20,
+          "about": [
+            "Fed rate hike and holiday budgets",
+            "Humana earnings outlook analyst note",
+            "Virginia congressional campaign ads on health coverage",
+            "crypto voters in elections"
+          ]
+        },
+        {
+          "item": "IT & TELECOM | Northern Africa (intent: IT HARDWARE, IT NETWORK & TELECOM, IT SERVICES, IT SOFTWARE)",
+          "rows": 1,
+          "about": []
+        },
+        {
+          "item": "LABORATORY | Africa (intent: LAB EQUIPMENT MAINTENANCE AND REPAIR, POLYMER CHARACTERIZATION, THERMAL ANALYSIS)",
+          "rows": 20,
+          "about": [
+            "African mineral processing and industrialisation",
+            "Chinese lab gas delivery product launch",
+            "German industrial maintenance trade show",
+            "Niger medical device startup"
+          ]
+        },
+        {
+          "item": "LIQUIDS | Southern Africa (intent: Adhesives, Inks, Solvents)",
+          "rows": 1,
+          "about": []
+        },
+        {
+          "item": "LOGISTICS | Western Africa (intent: AIR FREIGHT, DELIVERY FLEET, OCEAN FREIGHT)",
+          "rows": 1,
+          "about": []
+        },
+        {
+          "item": "Molasses | Oceania (intent: Sugar & Sweeteners)",
+          "rows": 20,
+          "about": [
+            "ANZ protein chocolate and food labels roundup",
+            "Brazil harvest and global sugar prices",
+            "DuPont sugar separation lab tool",
+            "Dutch startup's rare sugar commercialization in US"
+          ]
+        },
+        {
+          "item": "PACKAGING | Oceania (intent: BAGS, BOXES, CORRUGATED)",
+          "rows": 20,
+          "about": [
+            "Amorepacific AI-powered skincare research",
+            "Aptar cosmetic pump product",
+            "Beauty brand launch at a US retailer",
+            "Beauty brand retail distribution in the US"
+          ]
+        },
+        {
+          "item": "PAPER | Northern Europe",
+          "rows": 3,
+          "about": [
+            "McKinsey technology trends report",
+            "US engineering and construction outlook",
+            "biotech layoffs tracker"
+          ]
+        },
+        {
+          "item": "PE Resins | US (intent: Elastomer, HDPE Bio, LDPE C4)",
+          "rows": 6,
+          "about": [
+            "India LDPE/LLDPE producer list"
+          ]
+        },
+        {
+          "item": "PROFESSIONAL SERVICES | LATAM (intent: CONSULTING, FINANCIAL SERVICES, LEGAL SERVICES)",
+          "rows": 1,
+          "about": [
+            "US insurance industry outlook"
+          ]
+        },
+        {
+          "item": "Packaging Boxes | IN (intent: Carton Boxes, Metal Boxes, Plastic Boxes)",
+          "rows": 2,
+          "about": []
+        },
+        {
+          "item": "Whey Ingredients | Northern Europe (intent: Dairy Inputs)",
+          "rows": 3,
+          "about": []
+        }
+      ],
+      "control_hits": [],
+      "control_rows": 0,
+      "labelled_rows": 206,
+      "per_item": {
+        "CONSTRUCTION | Europe (intent: BUILDING CONSTRUCTION, ELECTRICAL INSTALLATION, HVAC INSTALLATION)": {
+          "clean": 0,
+          "labelled": 2
+        },
+        "CONVERTING AND FINISHING MACHINES | Southern Asia (intent: BLENDER EQUIPMENT, CNC MACHINING CENTERS, CONVERTING LINES/MACHINES)": {
+          "clean": 0,
+          "labelled": 20
+        },
+        "Cheese, Cultures, Milk Powders | US (intent: Food Ingredients)": {
+          "clean": 0,
+          "labelled": 3
+        },
+        "Converter Foil | Northern America (intent: Aluminium)": {
+          "clean": 0,
+          "labelled": 3
+        },
+        "EXTERNAL MANUFACTURING / TOLLING | Northern America (intent: ASSEMBLY SERVICES, METALIZATION SERVICES, POUCHING/BAGGING SERVICES)": {
+          "clean": 1,
+          "labelled": 20
+        },
+        "Film | CN (intent: BOPP Film, BOPET, PE Film)": {
+          "clean": 0,
+          "labelled": 20
+        },
+        "HR SERVICES | Mid Atlantic (intent: CORPORATE SOCIAL RESPONSIBILITY (CSR), EMPLOYEE HEALTH INSURANCE, FLEET MANAGEMENT)": {
+          "clean": 0,
+          "labelled": 20
+        },
+        "IT & TELECOM | Northern Africa (intent: IT HARDWARE, IT NETWORK & TELECOM, IT SERVICES, IT SOFTWARE)": {
+          "clean": 0,
+          "labelled": 1
+        },
+        "LABORATORY | Africa (intent: LAB EQUIPMENT MAINTENANCE AND REPAIR, POLYMER CHARACTERIZATION, THERMAL ANALYSIS)": {
+          "clean": 0,
+          "labelled": 20
+        },
+        "LIQUIDS | Southern Africa (intent: Adhesives, Inks, Solvents)": {
+          "clean": 0,
+          "labelled": 1
+        },
+        "LOGISTICS | Western Africa (intent: AIR FREIGHT, DELIVERY FLEET, OCEAN FREIGHT)": {
+          "clean": 0,
+          "labelled": 1
+        },
+        "Molasses | Oceania (intent: Sugar & Sweeteners)": {
+          "clean": 0,
+          "labelled": 20
+        },
+        "PACKAGING | Oceania (intent: BAGS, BOXES, CORRUGATED)": {
+          "clean": 0,
+          "labelled": 20
+        },
+        "PAPER | Northern Europe": {
+          "clean": 0,
+          "labelled": 3
+        },
+        "PE Resins | US (intent: Elastomer, HDPE Bio, LDPE C4)": {
+          "clean": 0,
+          "labelled": 6
+        },
+        "PROFESSIONAL SERVICES | LATAM (intent: CONSULTING, FINANCIAL SERVICES, LEGAL SERVICES)": {
+          "clean": 0,
+          "labelled": 1
+        },
+        "Packaging Boxes | IN (intent: Carton Boxes, Metal Boxes, Plastic Boxes)": {
+          "clean": 0,
+          "labelled": 2
+        },
+        "Road Freight | Europe (intent: Flatbed Truckload, Less than Truckload (LTL), Tanker Truckings)": {
+          "clean": 1,
+          "labelled": 20
+        },
+        "SOLVENTS |  (intent: Ethyl Acetate, Acetone, MEK)": {
+          "clean": 2,
+          "labelled": 20
+        },
+        "Whey Ingredients | Northern Europe (intent: Dairy Inputs)": {
+          "clean": 0,
+          "labelled": 3
+        }
+      },
+      "useful": 0,
+      "metadata": 5.4,
+      "meta_rows": 206,
+      "no_date": 3,
+      "stale": 0,
+      "partial_date": 0,
+      "no_publisher": 206,
+      "misdated": 2,
+      "misdated_stale": 2,
+      "date_checked": 100,
+      "trust_ceiling": 8.5,
+      "misdated_examples": [
+        {
+          "item": "CONSTRUCTION | Europe",
+          "headline": "Electrical Conduit Market Size, Industry Share | Forecast, 2026-2034",
+          "provider_date": "Mon, 16 Nov 2026 00:00:00 GMT",
+          "evidence": "archive 2019-12-16",
+          "url": "https://www.fortunebusinessinsights.com/industry-reports/electrical-conduit-market-100915",
+          "stale": true
+        },
+        {
+          "item": "PAPER | Northern Europe",
+          "headline": "McKinsey Technology Trends Outlook 2026",
+          "provider_date": "Wed, 14 Oct 2026 23:00:00 GMT",
+          "evidence": "archive 2025-10-31",
+          "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech",
+          "stale": true
+        }
+      ],
+      "on_target": 4,
+      "name_drop": 27,
+      "wrong_entity": 150,
+      "not_news": 25,
+      "bad_url": 0,
+      "clean": 4,
+      "flagged": 0,
+      "unlabelled": 0,
+      "split": 9
+    }
+  },
+  "ranking_uncertainty": {
+    "B": {
+      "rank": 1,
+      "precision_range": [
+        6.5,
+        8.4
+      ],
+      "coverage_range": [
+        10.0,
+        10.0
+      ],
+      "final_range": [
+        7.1,
+        7.8
+      ],
+      "held_rank": 1.0,
+      "ahead_of_next": 1.0
+    },
+    "A": {
+      "rank": 2,
+      "precision_range": [
+        2.9,
+        5.2
+      ],
+      "coverage_range": [
+        5.0,
+        9.5
+      ],
+      "final_range": [
+        5.0,
+        6.9
+      ],
+      "held_rank": 1.0,
+      "ahead_of_next": 1.0
+    },
+    "C": {
+      "rank": 3,
+      "precision_range": [
+        2.0,
+        3.7
+      ],
+      "coverage_range": [
+        1.0,
+        8.0
+      ],
+      "final_range": [
+        3.4,
+        5.0
+      ],
+      "held_rank": 0.76,
+      "ahead_of_next": 0.76
+    },
+    "E": {
+      "rank": 4,
+      "precision_range": [
+        6.1,
+        8.3
+      ],
+      "coverage_range": [
+        7.0,
+        10.0
+      ],
+      "final_range": [
+        4.0,
+        4.0
+      ],
+      "held_rank": 0.76,
+      "ahead_of_next": 1.0
+    },
+    "D": {
+      "rank": 5,
+      "precision_range": [
+        2.7,
+        4.6
+      ],
+      "coverage_range": [
+        10.0,
+        10.0
+      ],
+      "final_range": [
+        4.0,
+        4.0
+      ],
+      "held_rank": 0.76,
+      "ahead_of_next": 1.0
+    },
+    "F": {
+      "rank": 6,
+      "precision_range": [
+        0.0,
+        0.4
+      ],
+      "coverage_range": [
+        0.0,
+        0.0
+      ],
+      "final_range": [
+        1.9,
+        2.0
+      ],
+      "held_rank": 1.0,
+      "ahead_of_next": null
+    }
+  },
+  "result_count": [
+    {
+      "provider": "Syracuse",
+      "k": 5,
+      "rows": 78,
+      "priced": false,
+      "precision": 3.6,
+      "answered": 13,
+      "useful": 3,
+      "useful_share": 0.15,
+      "cost_per_query": null,
+      "cost_per_useful": null
+    },
+    {
+      "provider": "Exa",
+      "k": 5,
+      "rows": 100,
+      "priced": true,
+      "precision": 9.0,
+      "answered": 20,
+      "useful": 19,
+      "useful_share": 0.95,
+      "cost_per_query": 0.007000000000000001,
+      "cost_per_useful": 0.00736842105263158
+    },
+    {
+      "provider": "Linkup",
+      "k": 5,
+      "rows": 97,
+      "priced": true,
+      "precision": 3.4,
+      "answered": 15,
+      "useful": 2,
+      "useful_share": 0.1,
+      "cost_per_query": 0.006,
+      "cost_per_useful": 0.06
+    },
+    {
+      "provider": "Perplexity Search",
+      "k": 5,
+      "rows": 100,
+      "priced": true,
+      "precision": 5.0,
+      "answered": 19,
+      "useful": 6,
+      "useful_share": 0.3,
+      "cost_per_query": 0.005,
+      "cost_per_useful": 0.016666666666666666
+    },
+    {
+      "provider": "Perplexity Agent",
+      "k": 5,
+      "rows": 80,
+      "priced": true,
+      "precision": 7.4,
+      "answered": 19,
+      "useful": 13,
+      "useful_share": 0.65,
+      "cost_per_query": 0.002165,
+      "cost_per_useful": 0.0033307692307692305
+    },
+    {
+      "provider": "Tavily",
+      "k": 5,
+      "rows": 70,
+      "priced": true,
+      "precision": 0.4,
+      "answered": 2,
+      "useful": 0,
+      "useful_share": 0.0,
+      "cost_per_query": 0.008,
+      "cost_per_useful": null
+    },
+    {
+      "provider": "Syracuse",
+      "k": 10,
+      "rows": 152,
+      "priced": false,
+      "precision": 3.6,
+      "answered": 15,
+      "useful": 3,
+      "useful_share": 0.15,
+      "cost_per_query": null,
+      "cost_per_useful": null
+    },
+    {
+      "provider": "Exa",
+      "k": 10,
+      "rows": 200,
+      "priced": true,
+      "precision": 8.3,
+      "answered": 20,
+      "useful": 16,
+      "useful_share": 0.8,
+      "cost_per_query": 0.007000000000000001,
+      "cost_per_useful": 0.00875
+    },
+    {
+      "provider": "Linkup",
+      "k": 10,
+      "rows": 126,
+      "priced": true,
+      "precision": 2.9,
+      "answered": 15,
+      "useful": 0,
+      "useful_share": 0.0,
+      "cost_per_query": 0.006,
+      "cost_per_useful": null
+    },
+    {
+      "provider": "Perplexity Search",
+      "k": 10,
+      "rows": 200,
+      "priced": true,
+      "precision": 4.0,
+      "answered": 20,
+      "useful": 2,
+      "useful_share": 0.1,
+      "cost_per_query": 0.005,
+      "cost_per_useful": 0.05
+    },
+    {
+      "provider": "Perplexity Agent",
+      "k": 10,
+      "rows": 92,
+      "priced": true,
+      "precision": 7.3,
+      "answered": 19,
+      "useful": 14,
+      "useful_share": 0.7,
+      "cost_per_query": 0.002165,
+      "cost_per_useful": 0.003092857142857143
+    },
+    {
+      "provider": "Tavily",
+      "k": 10,
+      "rows": 116,
+      "priced": true,
+      "precision": 0.3,
+      "answered": 2,
+      "useful": 0,
+      "useful_share": 0.0,
+      "cost_per_query": 0.008,
+      "cost_per_useful": null
+    },
+    {
+      "provider": "Syracuse",
+      "k": 20,
+      "rows": 282,
+      "priced": false,
+      "precision": 4.0,
+      "answered": 16,
+      "useful": 3,
+      "useful_share": 0.15,
+      "cost_per_query": null,
+      "cost_per_useful": null
+    },
+    {
+      "provider": "Exa",
+      "k": 20,
+      "rows": 400,
+      "priced": true,
+      "precision": 7.5,
+      "answered": 20,
+      "useful": 13,
+      "useful_share": 0.65,
+      "cost_per_query": 0.017,
+      "cost_per_useful": 0.026153846153846156
+    },
+    {
+      "provider": "Linkup",
+      "k": 20,
+      "rows": 126,
+      "priced": true,
+      "precision": 2.9,
+      "answered": 15,
+      "useful": 0,
+      "useful_share": 0.0,
+      "cost_per_query": 0.006,
+      "cost_per_useful": null
+    },
+    {
+      "provider": "Perplexity Search",
+      "k": 20,
+      "rows": 361,
+      "priced": true,
+      "precision": 3.7,
+      "answered": 20,
+      "useful": 3,
+      "useful_share": 0.15,
+      "cost_per_query": 0.005,
+      "cost_per_useful": 0.03333333333333333
+    },
+    {
+      "provider": "Perplexity Agent",
+      "k": 20,
+      "rows": 92,
+      "priced": true,
+      "precision": 7.3,
+      "answered": 19,
+      "useful": 14,
+      "useful_share": 0.7,
+      "cost_per_query": 0.002165,
+      "cost_per_useful": 0.003092857142857143
+    },
+    {
+      "provider": "Tavily",
+      "k": 20,
+      "rows": 206,
+      "priced": true,
+      "precision": 0.2,
+      "answered": 3,
+      "useful": 0,
+      "useful_share": 0.0,
+      "cost_per_query": 0.008,
+      "cost_per_useful": null
+    }
+  ],
+  "spend": {
+    "Exa": {
+      "calls": 20,
+      "failed": 0,
+      "cost_usd": 0.34,
+      "unpriced": 0,
+      "tiers": [
+        "auto"
+      ],
+      "sources": [
+        "reported by API"
+      ],
+      "client": "Exa",
+      "useful_queries": 13,
+      "useful_clean_share": 0.667
+    },
+    "Linkup": {
+      "calls": 20,
+      "failed": 0,
+      "cost_usd": 0.12,
+      "unpriced": 0,
+      "tiers": [
+        "standard"
+      ],
+      "sources": [
+        "list price 2026-12-08"
+      ],
+      "client": "Linkup",
+      "useful_queries": 0,
+      "useful_clean_share": 0.667
+    },
+    "Perplexity Search": {
+      "calls": 20,
+      "failed": 0,
+      "cost_usd": 0.1,
+      "unpriced": 0,
+      "tiers": [],
+      "sources": [
+        "list price 2026-12-08"
+      ],
+      "client": "Perplexity Search",
+      "useful_queries": 3,
+      "useful_clean_share": 0.667
+    },
+    "Perplexity Agent": {
+      "calls": 20,
+      "failed": 0,
+      "cost_usd": 0.0433,
+      "unpriced": 0,
+      "tiers": [
+        "fast"
+      ],
+      "sources": [
+        "reported by API"
+      ],
+      "client": "Perplexity Agent",
+      "useful_queries": 14,
+      "useful_clean_share": 0.667
+    },
+    "Syracuse": {
+      "calls": 20,
+      "failed": 0,
+      "cost_usd": 0.0,
+      "unpriced": 20,
+      "tiers": [],
+      "sources": [],
+      "client": "Syracuse",
+      "useful_queries": 3,
+      "useful_clean_share": 0.667
+    },
+    "Tavily": {
+      "calls": 20,
+      "failed": 0,
+      "cost_usd": 0.16,
+      "unpriced": 0,
+      "tiers": [
+        "basic"
+      ],
+      "sources": [
+        "credits reported x $0.008/credit (pay-as-you-go, 2026-12-08)"
+      ],
+      "client": "Tavily",
+      "useful_queries": 0,
+      "useful_clean_share": 0.667
+    }
+  }
+}

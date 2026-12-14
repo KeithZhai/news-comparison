@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-labelledby="title">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}.grid{stroke-width:1}.era{stroke-width:1;stroke-dasharray:3 3}.line{fill:none!important;stroke-width:2;stroke-linejoin:round}.bridge{fill:none!important;stroke-width:2;stroke-dasharray:2 4}.bg{fill:#fcfcfb}.t1{fill:#0b0b0b}.t2{fill:#52514e}.t3{fill:#77766f}.grid{stroke:#e6e5e0}.era{stroke:#a9a8a0}.ring{stroke:#fcfcfb}.s1{stroke:#2a78d6;fill:#2a78d6}.s2{stroke:#eb6834;fill:#eb6834}.s3{stroke:#1baf7a;fill:#1baf7a}.s4{stroke:#eda100;fill:#eda100}.s5{stroke:#6250d6;fill:#6250d6}.s6{stroke:#008300;fill:#008300}@media (prefers-color-scheme: dark){.bg{fill:#1a1a19}.t1{fill:#f0efec}.t2{fill:#c3c2b7}.t3{fill:#9a998f}.grid{stroke:#2e2e2c}.era{stroke:#6b6a64}.ring{stroke:#1a1a19}.s1{stroke:#3987e5;fill:#3987e5}.s2{stroke:#d95926;fill:#d95926}.s3{stroke:#199e70;fill:#199e70}.s4{stroke:#c98500;fill:#c98500}.s5{stroke:#9085e9;fill:#9085e9}.s6{stroke:#008300;fill:#008300}}</style>
+<rect class="bg" width="760" height="460" rx="6"/>
+<text id="title" class="t1" x="16" y="28" font-size="16" font-weight="600">Companies: cost per query against useful companies</text>
+<text class="t2" x="16" y="48" font-size="12">Points are each provider's top 5, 10 and 20 results. Up and to the left is better.</text>
+<line class="grid" x1="64" y1="408.0" x2="570" y2="408.0"/>
+<text class="t3" x="56" y="412.0" font-size="11" text-anchor="end">0%</text>
+<line class="grid" x1="64" y1="329.0" x2="570" y2="329.0"/>
+<text class="t3" x="56" y="333.0" font-size="11" text-anchor="end">25%</text>
+<line class="grid" x1="64" y1="250.0" x2="570" y2="250.0"/>
+<text class="t3" x="56" y="254.0" font-size="11" text-anchor="end">50%</text>
+<line class="grid" x1="64" y1="171.0" x2="570" y2="171.0"/>
+<text class="t3" x="56" y="175.0" font-size="11" text-anchor="end">75%</text>
+<line class="grid" x1="64" y1="92.0" x2="570" y2="92.0"/>
+<text class="t3" x="56" y="96.0" font-size="11" text-anchor="end">100%</text>
+<line class="grid" x1="64.0" y1="92" x2="64.0" y2="408"/>
+<text class="t3" x="64.0" y="426" font-size="11" text-anchor="middle">$0.001</text>
+<line class="grid" x1="140.2" y1="92" x2="140.2" y2="408"/>
+<text class="t3" x="140.2" y="426" font-size="11" text-anchor="middle">$0.002</text>
+<line class="grid" x1="240.8" y1="92" x2="240.8" y2="408"/>
+<text class="t3" x="240.8" y="426" font-size="11" text-anchor="middle">$0.005</text>
+<line class="grid" x1="317.0" y1="92" x2="317.0" y2="408"/>
+<text class="t3" x="317.0" y="426" font-size="11" text-anchor="middle">$0.01</text>
+<line class="grid" x1="393.2" y1="92" x2="393.2" y2="408"/>
+<text class="t3" x="393.2" y="426" font-size="11" text-anchor="middle">$0.02</text>
+<line class="grid" x1="493.8" y1="92" x2="493.8" y2="408"/>
+<text class="t3" x="493.8" y="426" font-size="11" text-anchor="middle">$0.05</text>
+<line class="grid" x1="570.0" y1="92" x2="570.0" y2="408"/>
+<text class="t3" x="570.0" y="426" font-size="11" text-anchor="middle">$0.1</text>
+<text class="t2" x="317.0" y="448" font-size="12" text-anchor="middle">cost per query (USD, log scale)</text>
+<text class="t2" x="16" y="78" font-size="12">share of companies useful</text>
+<line class="s1 bridge" x1="64" y1="295.9" x2="570" y2="295.9"/>
+<polyline class="s4 line" points="277.8,270.4 277.8,270.4 375.3,275.5"/>
+<polyline class="s5 line" points="260.9,336.6 260.9,336.6 260.9,336.6"/>
+<polyline class="s2 line" points="135.0,275.5 135.0,275.5 135.0,275.5"/>
+<polyline class="s3 line" points="240.8,351.9 240.8,341.7 240.8,336.6"/>
+<polyline class="s6 line" points="292.5,387.6 292.5,397.8 292.5,397.8"/>
+<polygon class="s4 ring" stroke-width="2" points="277.8,264.2 283.4,274.4 272.2,274.4"><title>Exa, top 5: $0.0070 per query, 44% useful, $0.0161 per useful</title></polygon>
+<polygon class="s4 ring" stroke-width="2" points="277.8,264.2 283.4,274.4 272.2,274.4"><title>Exa, top 10: $0.0070 per query, 44% useful, $0.0161 per useful</title></polygon>
+<polygon class="s4 ring" stroke-width="2" points="375.3,269.3 380.9,279.5 369.7,279.5"><title>Exa, top 20: $0.0170 per query, 42% useful, $0.0405 per useful</title></polygon>
+<polygon class="s5 ring" stroke-width="2" points="260.9,342.8 266.5,332.6 255.3,332.6"><title>Linkup, top 5: $0.0060 per query, 23% useful, $0.0266 per useful</title></polygon>
+<polygon class="s5 ring" stroke-width="2" points="260.9,342.8 266.5,332.6 255.3,332.6"><title>Linkup, top 10: $0.0060 per query, 23% useful, $0.0266 per useful</title></polygon>
+<polygon class="s5 ring" stroke-width="2" points="260.9,342.8 266.5,332.6 255.3,332.6"><title>Linkup, top 20: $0.0060 per query, 23% useful, $0.0266 per useful</title></polygon>
+<rect class="s2 ring" stroke-width="2" x="130.5" y="271.0" width="9" height="9" rx="1"><title>Perplexity Agent, top 5: $0.0019 per query, 42% useful, $0.0046 per useful</title></rect>
+<rect class="s2 ring" stroke-width="2" x="130.5" y="271.0" width="9" height="9" rx="1"><title>Perplexity Agent, top 10: $0.0019 per query, 42% useful, $0.0046 per useful</title></rect>
+<rect class="s2 ring" stroke-width="2" x="130.5" y="271.0" width="9" height="9" rx="1"><title>Perplexity Agent, top 20: $0.0019 per query, 42% useful, $0.0046 per useful</title></rect>
+<polygon class="s3 ring" stroke-width="2" points="240.8,345.7 247.0,351.9 240.8,358.1 234.6,351.9"><title>Perplexity Search, top 5: $0.0050 per query, 18% useful, $0.0282 per useful</title></polygon>
+<polygon class="s3 ring" stroke-width="2" points="240.8,335.5 247.0,341.7 240.8,347.9 234.6,341.7"><title>Perplexity Search, top 10: $0.0050 per query, 21% useful, $0.0238 per useful</title></polygon>
+<polygon class="s3 ring" stroke-width="2" points="240.8,330.4 247.0,336.6 240.8,342.8 234.6,336.6"><title>Perplexity Search, top 20: $0.0050 per query, 23% useful, $0.0221 per useful</title></polygon>
+<polygon class="s6 ring" stroke-width="2" points="298.1,387.6 295.3,392.5 289.7,392.5 286.9,387.6 289.7,382.8 295.3,382.8"><title>Tavily, top 5: $0.0080 per query, 6% useful, $0.1240 per useful</title></polygon>
+<polygon class="s6 ring" stroke-width="2" points="298.1,397.8 295.3,402.7 289.7,402.7 286.9,397.8 289.7,393.0 295.3,393.0"><title>Tavily, top 10: $0.0080 per query, 3% useful, $0.2480 per useful</title></polygon>
+<polygon class="s6 ring" stroke-width="2" points="298.1,397.8 295.3,402.7 289.7,402.7 286.9,397.8 289.7,393.0 295.3,393.0"><title>Tavily, top 20: $0.0080 per query, 3% useful, $0.2480 per useful</title></polygon>
+<text class="t1" x="578" y="299.9" font-size="12">Syracuse: price not set</text>
+<text class="t3" x="267.8" y="274.4" font-size="10" text-anchor="end">5</text>
+<text class="t3" x="365.3" y="279.5" font-size="10" text-anchor="end">20</text>
+<text class="t1" x="385.3" y="291.5" font-size="12">Exa</text>
+<text class="t3" x="250.9" y="340.6" font-size="10" text-anchor="end">5</text>
+<text class="t1" x="270.9" y="352.6" font-size="12">Linkup</text>
+<text class="t3" x="125.0" y="279.5" font-size="10" text-anchor="end">5</text>
+<text class="t1" x="145.0" y="291.5" font-size="12">Perplexity Agent</text>
+<text class="t3" x="230.8" y="355.9" font-size="10" text-anchor="end">5</text>
+<text class="t3" x="230.8" y="340.6" font-size="10" text-anchor="end">20</text>
+<text class="t1" x="250.8" y="352.6" font-size="12">Perplexity Search</text>
+<text class="t3" x="282.5" y="391.6" font-size="10" text-anchor="end">5</text>
+<text class="t1" x="302.5" y="413.8" font-size="12">Tavily</text>
+</svg>

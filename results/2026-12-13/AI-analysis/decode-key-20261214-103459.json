@@ -1,0 +1,22 @@
+{
+  "label_to_provider": {
+    "A": "Syracuse",
+    "B": "Exa",
+    "C": "Linkup",
+    "D": "Perplexity Search",
+    "E": "Perplexity Agent",
+    "F": "Tavily"
+  },
+  "provider_to_label": {
+    "Syracuse": "A",
+    "Exa": "B",
+    "Linkup": "C",
+    "Perplexity Search": "D",
+    "Perplexity Agent": "E",
+    "Tavily": "F"
+  },
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_articles_per_item": 20,
+  "generated_at": "20261214-103459"
+}

@@ -1,0 +1,341 @@
+{
+  "backfilled": false,
+  "companies": [
+    {
+      "name": "ExxonMobil",
+      "profile": "US oil and gas major (Exxon Mobil Corporation), Irving, Texas.",
+      "control": false
+    },
+    {
+      "name": "Borouge",
+      "profile": "UAE polyolefins producer, ADNOC/Borealis joint venture; includes Borouge Group International.",
+      "control": false
+    },
+    {
+      "name": "Sigma Chemtrade",
+      "profile": "Sigma Chemtrade Pvt Ltd, Indian chemicals company, Indore, Madhya Pradesh (incorporated 2007). Not Chemtrade Logistics (Canada).",
+      "control": false
+    },
+    {
+      "name": "HPCL Mittal Energy",
+      "profile": "Indian refining and petrochemicals JV of HPCL and Mittal Energy (HMEL); Guru Gobind Singh Refinery, Bathinda.",
+      "control": false
+    },
+    {
+      "name": "Westrock",
+      "profile": "US paper and packaging company, merged with Smurfit Kappa in 2024 to form Smurfit Westrock.",
+      "control": false
+    },
+    {
+      "name": "International Paper",
+      "profile": "US paper and packaging company; acquired DS Smith in 2025.",
+      "control": false
+    },
+    {
+      "name": "Dine Cartonnages",
+      "profile": "Cartonnages Dine, small French corrugated-cardboard packaging maker in Ingersheim (Haut-Rhin), cartonnages-dine.fr.",
+      "control": false
+    },
+    {
+      "name": "Fritz Fross",
+      "profile": "Freight forwarder in Teningen near Freiburg, Germany; owned by the Noerpel logistics group (Ulm) since 2009 and trading as Noerpel since 2013; Noerpel news counts.",
+      "control": false
+    },
+    {
+      "name": "Husky Technologies",
+      "profile": "Canadian maker of injection-moulding systems (PET preform and closure tooling), Bolton, Ontario.",
+      "control": false
+    },
+    {
+      "name": "Jindal Films",
+      "profile": "Flexible packaging films business (BOPP, BOPET, coated films) of India's Jindal Poly Films / B C Jindal Group; Jindal Poly Films news counts.",
+      "control": false
+    },
+    {
+      "name": "Klöckner Pentaplast",
+      "profile": "Plastic films and packaging maker (kp), Luxembourg/Germany.",
+      "control": false
+    },
+    {
+      "name": "Klockner Pentaplast",
+      "profile": "Plastic films and packaging maker (kp), Luxembourg/Germany.",
+      "control": false
+    },
+    {
+      "name": "Entertainment Partners",
+      "profile": "US payroll, residuals and production-finance services provider to the film and TV industry (EP), Burbank.",
+      "control": false
+    },
+    {
+      "name": "Universal McCann",
+      "profile": "UM, global media-buying agency, formerly of IPG Mediabrands (IPG acquired by Omnicom).",
+      "control": false
+    },
+    {
+      "name": "Little Island Productions",
+      "profile": "London-based film and TV production company (credits include Patrick Melrose).",
+      "control": false
+    },
+    {
+      "name": "Linklaters",
+      "profile": "Global law firm headquartered in London.",
+      "control": false
+    },
+    {
+      "name": "CBS News",
+      "profile": "US broadcast news division of CBS (Paramount).",
+      "control": false
+    },
+    {
+      "name": "Deloitte",
+      "profile": "Global professional services and audit firm.",
+      "control": false
+    },
+    {
+      "name": "Bloomberg",
+      "profile": "Bloomberg L.P., financial data and media company (includes Bloomberg Beta, its VC arm).",
+      "control": false
+    },
+    {
+      "name": "ALPEK POLYESTER",
+      "profile": "Polyester/PET business of Mexico's Alpek S.A.B. de C.V. (Alfa group); Alpek news counts.",
+      "control": false
+    },
+    {
+      "name": "COLES",
+      "profile": "Coles Group, Australian supermarket and liquor retailer.",
+      "control": false
+    },
+    {
+      "name": "CONSTELLIUM",
+      "profile": "Aluminium rolled and extruded products maker, Paris/US listed.",
+      "control": false
+    },
+    {
+      "name": "SNOWFLAKE",
+      "profile": "Snowflake Inc., US cloud data platform company.",
+      "control": false
+    },
+    {
+      "name": "HAIER",
+      "profile": "Haier Group / Haier Smart Home, Chinese household appliance maker.",
+      "control": false
+    },
+    {
+      "name": "FLINT GROUP",
+      "profile": "Luxembourg-based supplier of printing and packaging inks and print consumables.",
+      "control": false
+    },
+    {
+      "name": "ZETA TECHNICAL SERVICES",
+      "profile": "ZETA provides end-to-end services for pharma and biotech—from process optimization and scale-up to automation, EPCMV, and sustainability.",
+      "control": false
+    },
+    {
+      "name": "BERKSHIRE LABELS",
+      "profile": "UK self-adhesive label and shrink-sleeve printer, Hungerford; part of the Asteria group.",
+      "control": false
+    },
+    {
+      "name": "CHEP",
+      "profile": "Pallet and container pooling company owned by Brambles; Brambles news counts.",
+      "control": false
+    },
+    {
+      "name": "TRICON DRY CHEMICALS",
+      "profile": "Dry chemicals / polymers trading arm of Tricon Energy, Houston; Tricon Energy news counts.",
+      "control": false
+    },
+    {
+      "name": "RAINFOCUS",
+      "profile": "US event-management software company (RainFocus), Utah.",
+      "control": false
+    },
+    {
+      "name": "GANDHAR OIL REFINERY",
+      "profile": "Gandhar Oil Refinery (India) Ltd, maker of white oils, lubricants and process oils (Divyol brand), Mumbai.",
+      "control": false
+    },
+    {
+      "name": "IMPACT RETAIL",
+      "profile": "Retail strategy and design to transform your brand stories into an incredible shopper experience.",
+      "control": false
+    },
+    {
+      "name": "REGUS BUSINESS CENTERS",
+      "profile": "Regus, flexible office brand of IWG plc; IWG news counts.",
+      "control": false
+    },
+    {
+      "name": "NECTAR 360 SERVICES",
+      "profile": "Nectar360, Sainsbury's loyalty, retail-media and data subsidiary (Nectar card), UK.",
+      "control": false
+    },
+    {
+      "name": "DOMINION ENERGY",
+      "profile": "US electric and gas utility, Richmond, Virginia.",
+      "control": false
+    },
+    {
+      "name": "LUSHA SYSTEMS",
+      "profile": "Lusha, Israeli B2B contact-data and sales-intelligence company.",
+      "control": false
+    },
+    {
+      "name": "MISTRAL AI SAS",
+      "profile": "Mistral AI, French AI model developer, Paris.",
+      "control": false
+    },
+    {
+      "name": "CHARTER NEX FILMS",
+      "profile": "US plastic film manufacturer, part of Charter Next Generation (CNG); CNG news counts.",
+      "control": false
+    },
+    {
+      "name": "GREEN BAY PACKAGING",
+      "profile": "US paper, containerboard and corrugated packaging company, Green Bay, Wisconsin.",
+      "control": false
+    },
+    {
+      "name": "ICOF EUROPE",
+      "profile": "ICOF Europe GmbH, European arm of Inter-Continental Oils & Fats (ICOF), the marketing company of Singapore's Musim Mas palm-oil and oleochemicals group; Musim Mas news counts.",
+      "control": false
+    },
+    {
+      "name": "SEERTECH SOLUTIONS",
+      "profile": "Learning-management-system software provider (iLearning PLUS), Lakewood, Colorado.",
+      "control": false
+    },
+    {
+      "name": "NUBIZ PLASTIC",
+      "profile": "Nubiz Plastic (Nantong) Co., Chinese maker of dispensing pumps and sprayers for packaging.",
+      "control": false
+    },
+    {
+      "name": "Wise",
+      "profile": "Wise plc (formerly TransferWise), London-based money-transfer and payments company. Not Wise Foods, the snack maker, nor the ordinary word.",
+      "control": false
+    },
+    {
+      "name": "Wise Foods",
+      "profile": "Wise Foods, Inc., US snack maker (Wise potato chips, Cheez Doodles), Berwick, Pennsylvania; owned by Mexico's Arca Continental. Not Wise plc, the money-transfer company.",
+      "control": false
+    },
+    {
+      "name": "ALL SIZE MIRACLES",
+      "profile": "Suppliers of branded corporate gifts, custom signage, tote bag merchandise, pullup banners & event assets.",
+      "control": false
+    },
+    {
+      "name": "CARCANO ANTONIO",
+      "profile": "Carcano Antonio S.p.A., Italian aluminium foil and flexible-packaging maker (since 1880), plants in Delebio, Andalo Valtellino and Mandello del Lario.",
+      "control": false
+    },
+    {
+      "name": "CLOUDWORKS CONSULTING",
+      "profile": "Managed IT services, help desk, cloud migration, and cybersecurity for growing businesses.",
+      "control": false
+    },
+    {
+      "name": "FYFF AG",
+      "profile": "FYFF AG, owner-managed marketing and design agency group, Nuremberg, Germany (founded 2013).",
+      "control": false
+    },
+    {
+      "name": "GENERATOR NEW ZEALAND",
+      "profile": "Generator, flexible-workspace and events provider in Auckland and Wellington owned by Precinct Properties; rebranded Precinct Flex in August 2025. Precinct Flex news counts.",
+      "control": false
+    },
+    {
+      "name": "GM HUB FACILITIES MARKETING E EVENTOS",
+      "profile": "GM-Hub Facilities Marketing e Eventos Ltda (trade name GF Menezes Eventos) organizes trade shows, congresses, exhibitions, and events.",
+      "control": false
+    },
+    {
+      "name": "GUANGDONG KANGHE NEW MATERIALS",
+      "profile": "specialty chemical and adhesive manufacturer based in Zhongshan, Guangdong Province, China",
+      "control": false
+    },
+    {
+      "name": "NEW LONDON UTILITIES",
+      "profile": "Municipal electric and water utility of the City of New London, Wisconsin (New London Utility Commission).",
+      "control": false
+    },
+    {
+      "name": "PHDATA",
+      "profile": "phData, US data engineering and AI consultancy (Snowflake/cloud data partner), Minneapolis.",
+      "control": false
+    },
+    {
+      "name": "QUICK MART",
+      "profile": "Quickmart (Quick Mart Limited), Kenyan supermarket chain, Nairobi. Not US convenience stores of the same name.",
+      "control": false
+    },
+    {
+      "name": "RHENUS",
+      "profile": "Rhenus Group, German logistics company (Rethmann group), Holzwickede.",
+      "control": false
+    },
+    {
+      "name": "SPUR REPLY",
+      "profile": "Spur Reply, North American go-to-market and technology consultancy (formerly The Spur Group, Bellevue, Washington), part of Italy's Reply group since 2022.",
+      "control": false
+    },
+    {
+      "name": "STERIMED",
+      "profile": "Sterimed, French maker of sterile medical packaging and medical-grade paper (formerly Arjowiggins Healthcare).",
+      "control": false
+    },
+    {
+      "name": "SUITES OPERADORA DEL PACIFICO SA DE CV",
+      "profile": "It operates hotels and temporary accommodation services",
+      "control": false
+    },
+    {
+      "name": "TAYLORED SERVICES",
+      "profile": "Taylored Services, US third-party logistics and fulfilment provider, Edison, New Jersey; owned by Yusen Logistics since 2023.",
+      "control": false
+    },
+    {
+      "name": "Vorisca Paperboard",
+      "profile": "",
+      "control": true
+    },
+    {
+      "name": "Quenora Plastics",
+      "profile": "",
+      "control": true
+    },
+    {
+      "name": "Velora Plastics",
+      "profile": "",
+      "control": true
+    }
+  ],
+  "providers": {
+    "Exa": {
+      "client": "Exa",
+      "tier": "auto"
+    },
+    "Linkup": {
+      "client": "Linkup",
+      "tier": "standard"
+    },
+    "Perplexity Search": {
+      "client": "Perplexity Search",
+      "tier": null
+    },
+    "Perplexity Agent": {
+      "client": "Perplexity Agent",
+      "tier": "fast"
+    },
+    "Syracuse": {
+      "client": "Syracuse",
+      "tier": null
+    },
+    "Tavily": {
+      "client": "Tavily",
+      "tier": "basic"
+    }
+  }
+}

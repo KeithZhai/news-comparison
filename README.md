@@ -38,6 +38,7 @@ Rank · final score out of 10:
 
 | Run | Era | Syracuse | Perplexity Agent | Perplexity Search | Exa | Linkup | Tavily |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13 | 6 | **1st · 7.2** | 2nd · 6.8 | 5th · 3.9 | 4th · 5.0 | 3rd · 5.5 | last · 1.1 |
 | 2026-11-28 | 5 | 2nd · 7.5 | **1st · 8.7** | last · 3.7 | 4th · 4.8 | 3rd · 6.2 | – |
 | 2026-10-25 | 4 | 2nd · 7.0 | **1st · 8.6** | last · 3.8 | 3rd · 4.8 | 4th · 4.0 | – |
 | 2026-09-27 | 3 | 2nd · 8.2 | **1st · 8.9** | 4th · 5.9 | last · 5.9 | 3rd · 7.1 | – |
@@ -61,6 +62,7 @@ Rank · final score out of 10:
 
 | Run | Era | Syracuse | Perplexity Agent | Perplexity Search | Exa | Linkup | Tavily |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13 | 6 | 2nd · 6.4 | 4th · 4.0 | 5th · 4.0 | **1st · 7.8** | 3rd · 4.4 | last · 1.9 |
 | 2026-11-28 | 5 | 3rd · 6.3 | **1st · 8.0** | last · 3.6 | 2nd · 7.0 | 4th · 4.2 | – |
 | 2026-10-25 | 4 | 3rd · 5.7 | **1st · 8.3** | 4th · 4.0 | 2nd · 6.9 | last · 2.9 | – |
 | 2026-09-27 | 3 | 4th · 6.3 | **1st · 9.3** | last · 5.0 | 3rd · 6.8 | 2nd · 7.3 | – |
@@ -83,11 +85,24 @@ Rank · final score out of 10:
 3. **From 2026-08-22** — Measurement-bias fixes: Tavily dates no longer dropped by this repo, publisher names no longer synthesised, one shared query wording, Exa/Tavily capped at 20 results. Perplexity split into Agent and Search APIs. Query list cut to 42 companies / 20 topics. Tavily dropped from 2026-09-06.
 4. **From 2026-10-25** — Precision and coverage counted from per-row labels, not judged; made-up control companies; not-news and bad-URL flags; Linkup date-parsing bug fixed; judge on Opus 5.5 at pinned effort.
 5. **From 2026-11-28** — Metadata score computed from counts, not judged; month-level dates no longer undated; each article labelled once with every provider's description, by majority of 3 passes; a parent's deals with other firms no longer count for its subsidiary.
+6. **From 2026-12-13** — Every provider at its standard single-pass tier (Linkup standard, Perplexity Agent fast, Exa auto); Tavily back at basic. Dates checked against the page, the archive and the URL, with confirmed misdates penalised. Exa scored on its own top 10 of the 20 results it returns.
 <!-- history:end -->
 
 ### Notes per run
 
 Newest first. Each run's verdicts as written at the time, under that run's scoring method.
+
+#### 2026-12-13
+
+No single winner: Syracuse 1st for companies, Exa 1st for industries. Every provider ran at its standard tier, and Tavily rejoined at `basic`. Exa was asked for 20 results but is scored here on its own top 10, as if it had been asked for 10. This assumes a call for 10 would return the first 10 of those 20. Its judge-scored axes (story quality, trust) are unchanged. Scored on all 20 it was 4th · 4.9 for companies and 1st · 7.5 for industries, so its ranks do not change; at 10 results it costs $0.007 a query instead of $0.017.
+
+- **Companies:** Syracuse 1st (7.2/10 — highest precision with 306/381 clean, fully dated and publisher-attributed rows, e.g. 20/20 clean for Constellium, though it returned nothing for 30 of 59 companies and gave 1 row for the made-up control company Velora Plastics), Perplexity Agent 2nd (6.8/10 — compact, well-summarised results such as 9/9 on-target for Linklaters, but 16 bad-URL rows point at company or topic pages, it presented a 2017 Borouge page as November 2026, and it gave 1 row for the made-up Velora Plastics), Linkup 3rd (5.5/10 — the most informative summaries, e.g. Borouge's Fitch A- rating with margin projections, but a metadata cap applies for 66 no-date rows (34%), FYFF AG got 6/6 wrong-entity Fyffes rows, and it gave 1 row for the made-up Velora Plastics), Exa 4th (5.0/10 — the broadest reach, with real stories like phData's AWS partner award, but it never abstains, so 270 of its top-10 620 rows are wrong-entity (e.g. MySize stories for ALL SIZE MIRACLES), and it returned 30 rows for all three made-up control companies), Perplexity Search 5th (3.9/10 — answers everything but with 335 wrong-entity and 133 bad-URL rows, e.g. NVIDIA and ASML results for ALL SIZE MIRACLES, plus 55 rows for the three made-up control companies), Tavily last (1.1/10 — metadata, trust and precision caps all engaged: only 62/507 rows are clean, 75 rows have no date and none name a publisher, 31 rows are misdated, such as the 2001 Wikipedia "Mergers and acquisitions" page dated December 2026, it returned 17 rows for the made-up control companies, and it filled Dine Cartonnages with 20 unrelated insurance and fintech stories).
+- **Industries:** Exa 1st (7.8/10 — consistently on-topic depth across all 20 topics, with 167 of its top-10 200 rows clean (precision 8.3), strong on CONSTRUCTION | Europe, though it never names a publisher and drifts on Converter Foil | Northern America), Syracuse 2nd (6.4/10 — clean metadata, but 151 of 282 rows are off-topic, e.g. 19/20 off-topic for PE Resins | US, and it returned nothing for three topics including Film | CN), Linkup 3rd (4.4/10 — fact-dense summaries, but a metadata cap applies for 68 no-date rows (54%) and a precision cap for only 36/126 clean rows, e.g. all 5 Molasses | Oceania rows are name-drops; Linkup and Perplexity Agent are within noise of each other), Perplexity Agent 4th (4.0/10 — precision 7.3 and coverage 9.0 would otherwise place it near the top, but a trust cap applies for 4 stale articles dated as recent, e.g. the 2024 C.H. Robinson sale to sennder stamped December 2026), Perplexity Search 5th (4.0/10 — a trust cap applies for 4 misdated rows and dates assigned to undated index pages, and it is swamped by 112 market-report pages, e.g. 13 of 15 rows for Molasses | Oceania), Tavily last (1.9/10 — a precision cap applies with only 4/206 clean rows, and its own scores put 81% of results below 0.2, e.g. private-equity and cinema stories returned for Film | CN).
+
+**Recommendation for autonomous use** (agent or human acting without manual filtering):
+
+- **Companies:** **Use Syracuse**, because it clears the bar with a 7.2 final, precision 8.0 and no caps, abstaining rather than padding obscure names with wrong entities.
+- **Industries:** **Use Exa, asking for 10 results**, because it clears the bar with a 7.8 final, precision 8.3, full 20/20 topic coverage and no caps engaged. Its top 10 are cleaner than its full 20 (precision 7.5) and cost less than half as much.
 
 #### 2026-11-28
 

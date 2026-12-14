@@ -141,3 +141,15 @@ run,query_type,provider,rank,score
 2026-11-28,industries,Syracuse,3,6.3
 2026-11-28,industries,Linkup,4,4.2
 2026-11-28,industries,Perplexity Search,5,3.6
+2026-12-13,companies,Syracuse,1,7.2
+2026-12-13,companies,Perplexity Agent,2,6.8
+2026-12-13,companies,Linkup,3,5.5
+2026-12-13,companies,Exa,4,5.0
+2026-12-13,companies,Perplexity Search,5,3.9
+2026-12-13,companies,Tavily,6,1.1
+2026-12-13,industries,Exa,1,7.8
+2026-12-13,industries,Syracuse,2,6.4
+2026-12-13,industries,Linkup,3,4.4
+2026-12-13,industries,Perplexity Agent,4,4.0
+2026-12-13,industries,Perplexity Search,5,4.0
+2026-12-13,industries,Tavily,6,1.9
