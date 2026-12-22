@@ -13,6 +13,7 @@ LINKUP_API_KEY = os.environ.get('LINKUP_API_KEY')
 EXA_API_KEY = os.environ.get('EXA_API_KEY')
 NEWSAPI_API_KEY = os.environ.get('NEWSAPI_API_KEY')
 TAVILY_API_KEY = os.environ.get('TAVILY_API_KEY')
+TINYFISH_API_KEY = os.environ.get('TINYFISH_API_KEY')
 MAX_DATE = datetime.now(tz=timezone.utc)
 MIN_DATE = MAX_DATE - timedelta(days=90)
 ERROR_LOG_DIR = "results/errors"
@@ -152,6 +153,9 @@ LIST_PRICES_USD = {
     # Syracuse's published list price. Left unset until there is one: a cost
     # the author of Syracuse chose for this table would not be credible.
     ("Syracuse", None): None,
+    # TinySearch: left unset for the maintainer to fill from tinyfish.ai/pricing,
+    # since the client was contributed by TinyFish. Two calls per query.
+    ("TinySearch", None): None,
 }
 
 def rank_in_order(articles: list[dict]) -> list[dict]:

@@ -393,3 +393,90 @@ class TestLineup:
             providers = json.load(f)["providers"]
         assert providers["Linkup"] == {"client": "Linkup", "tier": "standard"}
         assert providers["Syracuse"] == {"client": "Syracuse", "tier": None}
+
+
+# ---------------------------------------------------------------------------
+# TinySearch mapping and paging. No API calls: requests.get is replaced.
+# ---------------------------------------------------------------------------
+
+import tinysearch_client as ts
+
+
+class _FakeResponse:
+    def __init__(self, body, status=200):
+        self._body, self.status_code = body, status
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise ts.requests.HTTPError(f"{self.status_code} error")
+
+    def json(self):
+        return self._body
+
+
+def _ts_page(start, n):
+    return {"results": [{"position": i + 1, "title": f"T{start + i}", "url": f"https://x.com/{start + i}",
+                         "snippet": "a\nb", "site_name": "x.com", "date": "2026-12-01",
+                         "publisher": "X News"} for i in range(n)]}
+
+
+class TestTinySearch:
+    @pytest.fixture
+    def calls(self, monkeypatch):
+        sent = []
+        monkeypatch.setattr(ts, "TINYFISH_API_KEY", "test-key\n")
+        monkeypatch.setattr(ts, "record_call", lambda *a, **k: sent.append(("record", k.get("ok"))))
+        return sent
+
+    def test_maps_fields(self):
+        art = ts.item_to_article(_ts_page(0, 1)["results"][0], "ctx")
+        assert art["headline"] == "T0"
+        assert art["summary_text"] == "a b"
+        assert art["published_by"] == "X News"
+        assert art["published_date_clean"].tzinfo is not None
+
+    def test_null_fields_are_blank_not_error(self):
+        art = ts.item_to_article({"title": "T", "url": "https://x.com/1", "snippet": None,
+                                  "date": None, "publisher": None}, "ctx")
+        assert (art["summary_text"], art["published_date"], art["published_by"]) == ("", "", "")
+
+    def test_missing_url_is_error_row(self):
+        assert ts.item_to_article({"title": "T"}, "ctx")["headline"] == "*** ERROR ***"
+
+    def test_two_pages_ranked_and_deduplicated(self, monkeypatch, calls):
+        pages = {0: _ts_page(0, 10), 1: _ts_page(9, 10)}  # url 9 repeats on page 1
+        seen_params = []
+
+        def fake_get(url, headers, params, timeout):
+            seen_params.append(params)
+            assert headers["X-API-Key"] == "test-key"
+            return _FakeResponse(pages[params["page"]])
+
+        monkeypatch.setattr(ts.requests, "get", fake_get)
+        arts = ts.get_company_articles_for("Acme")
+        assert [p["page"] for p in seen_params] == [0, 1]
+        assert seen_params[0]["domain_type"] == "news"
+        assert seen_params[0]["query"] == q.company_keyword_query("Acme")
+        assert len(arts) == 19
+        assert sorted(a["rank"] for a in arts) == list(range(1, 20))
+        assert calls == [("record", True), ("record", True)]
+
+    def test_short_first_page_stops(self, monkeypatch, calls):
+        monkeypatch.setattr(ts.requests, "get", lambda url, headers, params, timeout: _FakeResponse(_ts_page(0, 4)))
+        assert len(ts.get_company_articles_for("Acme")) == 4
+        assert calls == [("record", True)]
+
+    def test_failed_second_page_keeps_first(self, monkeypatch, calls):
+        def fake_get(url, headers, params, timeout):
+            return _FakeResponse(_ts_page(0, 10)) if params["page"] == 0 else _FakeResponse({}, 429)
+        monkeypatch.setattr(ts.requests, "get", fake_get)
+        assert len(ts.get_company_articles_for("Acme")) == 10
+        assert calls == [("record", True), ("record", False)]
+
+    def test_no_key_makes_no_call(self, monkeypatch):
+        monkeypatch.setattr(ts, "TINYFISH_API_KEY", None)
+        monkeypatch.setattr(ts.requests, "get", lambda *a, **k: pytest.fail("called"))
+        assert ts.get_company_articles_for("Acme") == []
+
+    def test_uses_canonical_keyword_query(self):
+        assert ts.company_query("Acme") == q.company_keyword_query("Acme")

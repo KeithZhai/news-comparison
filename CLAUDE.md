@@ -40,6 +40,7 @@ Commit directly to `main`. Do not create a branch unless asked to.
 | `perplexity_agent_client.py` | Perplexity Agent API wrapper (`/v1/agent`) |
 | `syracuse_client.py` | Syracuse provider wrapper |
 | `tavily_client.py` | Tavily provider wrapper |
+| `tinysearch_client.py` | TinySearch wrapper (commented out in CLIENTS in main.py until a key is set) |
 | `newsapi_client.py` | NewsAPI wrapper (currently excluded from CLIENTS in main.py) |
 
 Results go to `results/{prefix}/` (companies.csv, industries.csv, queries.json, errors/, AI-analysis/).
@@ -634,6 +635,7 @@ LINKUP_API_KEY
 PERPLEXITY_API_KEY
 SYRACUSE_API_KEY
 TAVILY_API_KEY
+TINYFISH_API_KEY
 NEWSAPI_API_KEY
 ANTHROPIC_API_KEY     # required for analyse.py
 ```

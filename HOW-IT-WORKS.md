@@ -21,6 +21,7 @@ Keys needed:
 | `PERPLEXITY_API_KEY` | Perplexity (both Search and Agent) |
 | `SYRACUSE_API_KEY` | Syracuse |
 | `TAVILY_API_KEY` | Tavily |
+| `TINYFISH_API_KEY` | TinySearch (client exists, commented out in `CLIENTS`) |
 | `NEWSAPI_API_KEY` | NewsAPI (client exists but is not run) |
 | `ANTHROPIC_API_KEY` | Claude (for the analysis step) |
 
