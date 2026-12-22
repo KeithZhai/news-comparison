@@ -442,37 +442,24 @@ class TestTinySearch:
     def test_missing_url_is_error_row(self):
         assert ts.item_to_article({"title": "T"}, "ctx")["headline"] == "*** ERROR ***"
 
-    def test_two_pages_ranked_and_deduplicated(self, monkeypatch, calls):
-        pages = {0: _ts_page(0, 10), 1: _ts_page(9, 10)}  # url 9 repeats on page 1
-        seen_params = []
+    def test_one_request_ranked_in_api_order(self, monkeypatch, calls):
+        sent = []
 
         def fake_get(url, headers, params, timeout):
-            seen_params.append(params)
+            sent.append(params)
             assert headers["X-API-Key"] == "test-key"
-            return _FakeResponse(pages[params["page"]])
+            return _FakeResponse(_ts_page(0, 10))
 
         monkeypatch.setattr(ts.requests, "get", fake_get)
         arts = ts.get_company_articles_for("Acme")
-        assert [p["page"] for p in seen_params] == [0, 1]
-        assert seen_params[0]["domain_type"] == "news"
-        assert seen_params[0]["query"] == q.company_keyword_query("Acme")
-        assert len(arts) == 19
-        assert sorted(a["rank"] for a in arts) == list(range(1, 20))
-        assert calls == [("record", True)]  # one usage line per query
-
-    def test_short_first_page_stops(self, monkeypatch, calls):
-        monkeypatch.setattr(ts.requests, "get", lambda url, headers, params, timeout: _FakeResponse(_ts_page(0, 4)))
-        assert len(ts.get_company_articles_for("Acme")) == 4
+        assert len(sent) == 1 and "page" not in sent[0]
+        assert sent[0]["domain_type"] == "news"
+        assert sent[0]["query"] == q.company_keyword_query("Acme")
+        assert {a["document_url"]: a["rank"] for a in arts}["https://x.com/0"] == 1
+        assert sorted(a["rank"] for a in arts) == list(range(1, 11))
         assert calls == [("record", True)]
 
-    def test_failed_second_page_keeps_first(self, monkeypatch, calls):
-        def fake_get(url, headers, params, timeout):
-            return _FakeResponse(_ts_page(0, 10)) if params["page"] == 0 else _FakeResponse({}, 429)
-        monkeypatch.setattr(ts.requests, "get", fake_get)
-        assert len(ts.get_company_articles_for("Acme")) == 10
-        assert calls == [("record", True)]
-
-    def test_failed_first_page_is_failed_call(self, monkeypatch, calls):
+    def test_failed_request_is_failed_call(self, monkeypatch, calls):
         monkeypatch.setattr(ts.requests, "get", lambda url, headers, params, timeout: _FakeResponse({}, 401))
         assert ts.get_company_articles_for("Acme") == []
         assert calls == [("record", False)]
@@ -481,6 +468,7 @@ class TestTinySearch:
         monkeypatch.setattr(ts, "TINYFISH_API_KEY", "abc\ndef")
         monkeypatch.setattr(ts.requests, "get", lambda *a, **k: pytest.fail("called"))
         assert ts.get_company_articles_for("Acme") == []
+        assert calls == []
 
     def test_non_dict_results_are_skipped(self, monkeypatch, calls):
         body = {"results": ["oops", *_ts_page(0, 2)["results"]]}

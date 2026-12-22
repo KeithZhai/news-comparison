@@ -5,10 +5,8 @@ from queries import company_keyword_query, industry_keyword_query
 PROVIDER_NAME = "TinySearch"
 # Docs: https://docs.tinyfish.ai/tinysearch/api/search
 TINYSEARCH_ENDPOINT = "https://api.search.tinyfish.ai"
-# No count parameter; the docs' example page holds 10. Pages 0 and 1 give
-# the 20 the other providers get from one call.
-PAGES = (0, 1)
-PAGE_SIZE = 10
+# One call per query: TinySearch has no count parameter and the docs'
+# example page holds 10, so it gets its first page where others get 20.
 
 def get_industry_articles_for(industry: str, industry_context: str, location: str):
     query_context = f"industry={industry}, industry_context={industry_context}, location={location}"
@@ -64,13 +62,12 @@ def item_to_article(item: dict, query_context: str):
             "document_url": item.get("url", "unknown"),
         }
 
-def build_params(query: str, page: int):
+def build_params(query: str):
     return {
         "query": query,
         "domain_type": "news",
         "after_date": MIN_DATE.date().isoformat(),
         "before_date": MAX_DATE.date().isoformat(),
-        "page": page,
     }
 
 def _key_is_sendable(key: str) -> bool:
@@ -78,8 +75,6 @@ def _key_is_sendable(key: str) -> bool:
     return key.isprintable()
 
 def get_news(query: str, query_context: str) -> list:
-    """Up to 20 results from pages 0 and 1, de-duplicated by URL. analyse.py
-    counts one usage line per query, so both page calls share one record_call."""
     key = (TINYFISH_API_KEY or "").strip()
     if key == '' or key == 'my_tinyfish_key':
         return []
@@ -87,31 +82,17 @@ def get_news(query: str, query_context: str) -> list:
         log_error(PROVIDER_NAME, "API_KEY", query_context, "TINYFISH_API_KEY contains a control character", {})
         return []
     headers = {"X-API-Key": key, "X-TF-Client-Name": "news-comparison"}
-    results, seen = [], set()
-    for page in PAGES:
-        params = build_params(query, page)
-        try:
-            response = requests.get(TINYSEARCH_ENDPOINT, headers=headers, params=params, timeout=60)
-            response.raise_for_status()
-            body = response.json()
-            page_results = body.get("results") or []
-        except Exception as e:
-            status = getattr(getattr(e, "response", None), "status_code", None)
-            log_error(PROVIDER_NAME, "API_QUERY", query_context,
-                      f"{type(e).__name__} (HTTP {status}) on page {page}", {"params": params})
-            if page == 0:
-                record_call(PROVIDER_NAME, None, query_context, ok=False)
-                return []
-            break
-        for item in page_results:
-            if not isinstance(item, dict):
-                continue
-            url = item.get("url")
-            if url and url in seen:
-                continue
-            seen.add(url)
-            results.append(item)
-        if len(page_results) < PAGE_SIZE:
-            break
+    params = build_params(query)
+    response = None
+    try:
+        response = requests.get(TINYSEARCH_ENDPOINT, headers=headers, params=params, timeout=60)
+        response.raise_for_status()
+        results = response.json().get("results") or []
+    except Exception as e:
+        status = response.status_code if response is not None else None
+        record_call(PROVIDER_NAME, None, query_context, ok=False)
+        log_error(PROVIDER_NAME, "API_QUERY", query_context, f"{type(e).__name__} (HTTP {status})", {"params": params})
+        return []
+    results = [item for item in results if isinstance(item, dict)]
     record_call(PROVIDER_NAME, None, query_context, ok=True, n_results=len(results))
     return results

@@ -40,7 +40,7 @@ Commit directly to `main`. Do not create a branch unless asked to.
 | `perplexity_agent_client.py` | Perplexity Agent API wrapper (`/v1/agent`) |
 | `syracuse_client.py` | Syracuse provider wrapper |
 | `tavily_client.py` | Tavily provider wrapper |
-| `tinysearch_client.py` | TinySearch wrapper (commented out in CLIENTS in main.py until a key is set). Reads pages 0 and 1 for up to 20 results; both calls share one `record_call`, so its list price is per query. Location is left at the API default (US) |
+| `tinysearch_client.py` | TinySearch wrapper (commented out in CLIENTS in main.py until a key is set). One request per query: TinySearch has no result-count parameter, so it returns its first page (the docs' example holds 10) where the others are asked for 20. Location is left at the API default (US) |
 | `newsapi_client.py` | NewsAPI wrapper (currently excluded from CLIENTS in main.py) |
 
 Results go to `results/{prefix}/` (companies.csv, industries.csv, queries.json, errors/, AI-analysis/).
