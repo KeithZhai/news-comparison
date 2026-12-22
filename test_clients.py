@@ -10,6 +10,7 @@ import syracuse_client as sy
 import linkup_client as lk
 import perplexity_agent_client as pxa
 import tavily_client as tv
+import tinysearch_client as ts
 from utils import set_error_log_dir
 
 
@@ -399,8 +400,6 @@ class TestLineup:
 # TinySearch mapping and paging. No API calls: requests.get is replaced.
 # ---------------------------------------------------------------------------
 
-import tinysearch_client as ts
-
 
 class _FakeResponse:
     def __init__(self, body, status=200):
@@ -459,7 +458,7 @@ class TestTinySearch:
         assert seen_params[0]["query"] == q.company_keyword_query("Acme")
         assert len(arts) == 19
         assert sorted(a["rank"] for a in arts) == list(range(1, 20))
-        assert calls == [("record", True), ("record", True)]
+        assert calls == [("record", True)]  # one usage line per query
 
     def test_short_first_page_stops(self, monkeypatch, calls):
         monkeypatch.setattr(ts.requests, "get", lambda url, headers, params, timeout: _FakeResponse(_ts_page(0, 4)))
@@ -471,12 +470,32 @@ class TestTinySearch:
             return _FakeResponse(_ts_page(0, 10)) if params["page"] == 0 else _FakeResponse({}, 429)
         monkeypatch.setattr(ts.requests, "get", fake_get)
         assert len(ts.get_company_articles_for("Acme")) == 10
-        assert calls == [("record", True), ("record", False)]
+        assert calls == [("record", True)]
+
+    def test_failed_first_page_is_failed_call(self, monkeypatch, calls):
+        monkeypatch.setattr(ts.requests, "get", lambda url, headers, params, timeout: _FakeResponse({}, 401))
+        assert ts.get_company_articles_for("Acme") == []
+        assert calls == [("record", False)]
+
+    def test_key_with_control_character_is_not_sent(self, monkeypatch, calls):
+        monkeypatch.setattr(ts, "TINYFISH_API_KEY", "abc\ndef")
+        monkeypatch.setattr(ts.requests, "get", lambda *a, **k: pytest.fail("called"))
+        assert ts.get_company_articles_for("Acme") == []
+
+    def test_non_dict_results_are_skipped(self, monkeypatch, calls):
+        body = {"results": ["oops", *_ts_page(0, 2)["results"]]}
+        monkeypatch.setattr(ts.requests, "get", lambda url, headers, params, timeout: _FakeResponse(body))
+        assert len(ts.get_company_articles_for("Acme")) == 2
 
     def test_no_key_makes_no_call(self, monkeypatch):
         monkeypatch.setattr(ts, "TINYFISH_API_KEY", None)
         monkeypatch.setattr(ts.requests, "get", lambda *a, **k: pytest.fail("called"))
         assert ts.get_company_articles_for("Acme") == []
 
-    def test_uses_canonical_keyword_query(self):
-        assert ts.company_query("Acme") == q.company_keyword_query("Acme")
+    def test_industry_query_and_date_window(self, monkeypatch, calls):
+        sent = []
+        monkeypatch.setattr(ts.requests, "get",
+                            lambda url, headers, params, timeout: sent.append(params) or _FakeResponse({"results": []}))
+        ts.get_industry_articles_for("PAPER", "", "Europe")
+        assert sent[0]["query"] == q.industry_keyword_query("PAPER", "", "Europe")
+        assert sent[0]["after_date"] < sent[0]["before_date"]

@@ -153,8 +153,9 @@ LIST_PRICES_USD = {
     # Syracuse's published list price. Left unset until there is one: a cost
     # the author of Syracuse chose for this table would not be credible.
     ("Syracuse", None): None,
-    # TinySearch: left unset for the maintainer to fill from tinyfish.ai/pricing,
-    # since the client was contributed by TinyFish. Two calls per query.
+    # TinySearch: unset, as the client was contributed by TinyFish; the public
+    # price is on tinyfish.ai/pricing. One usage line covers two page calls,
+    # so enter twice the per-request price.
     ("TinySearch", None): None,
 }
 
