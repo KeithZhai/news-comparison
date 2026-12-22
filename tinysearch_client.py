@@ -81,7 +81,7 @@ def get_news(query: str, query_context: str) -> list:
     if not _key_is_sendable(key):
         log_error(PROVIDER_NAME, "API_KEY", query_context, "TINYFISH_API_KEY contains a control character", {})
         return []
-    headers = {"X-API-Key": key, "X-TF-Client-Name": "news-comparison"}
+    headers = {"X-API-Key": key}
     params = build_params(query)
     response = None
     try:
