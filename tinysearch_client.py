@@ -1,3 +1,6 @@
+import re
+from datetime import datetime, timedelta, timezone
+
 import requests
 from utils import TINYFISH_API_KEY, MIN_DATE, MAX_DATE, log_error, log_undated, parse_loose_date, record_call, rank_in_order
 from queries import company_keyword_query, industry_keyword_query
@@ -25,26 +28,42 @@ def company_query(company_name):
     return company_keyword_query(company_name)
 
 def results_to_articles(results: list, query_context: str):
-    articles = [item_to_article(item, query_context) for item in results]
+    # Relative dates ("5 days ago") are anchored to when the response arrived.
+    received_at = datetime.now(tz=timezone.utc)
+    articles = [item_to_article(item, query_context, received_at) for item in results]
     return sorted(rank_in_order(articles), key=lambda x: x.get("published_date", ""), reverse=True)
 
-def parse_published_date(raw: str, query_context: str):
+_RELATIVE_DATE = re.compile(r"^(\d+|an?|one) (minute|hour|day|week)s? ago$", re.IGNORECASE)
+_RELATIVE_UNITS = {"minute": "minutes", "hour": "hours", "day": "days", "week": "weeks"}
+
+def parse_relative_date(raw: str, received_at: datetime) -> datetime | None:
+    """News results sometimes carry "N minutes/hours/days/weeks ago". Months and
+    years are too coarse to date an article, so they stay unparsed."""
+    match = _RELATIVE_DATE.match(raw.strip())
+    if not match:
+        return None
+    count = 1 if match.group(1).lower() in ("a", "an", "one") else int(match.group(1))
+    return received_at - timedelta(**{_RELATIVE_UNITS[match.group(2).lower()]: count})
+
+def parse_published_date(raw: str, query_context: str, received_at: datetime | None = None):
     """News results carry `date`; its format is not documented. An unparseable
     date is blank, not an error row, as for Tavily."""
     if not raw:
         return ""
     parsed = parse_loose_date(raw)
+    if parsed is None and received_at is not None:
+        parsed = parse_relative_date(raw, received_at)
     if parsed is None:
         log_undated(PROVIDER_NAME, query_context, raw)
         return ""
     return parsed
 
-def item_to_article(item: dict, query_context: str):
+def item_to_article(item: dict, query_context: str, received_at: datetime | None = None):
     try:
         published_date = item.get("date") or ""
         return {
             "headline": item["title"],
-            "published_date_clean": parse_published_date(published_date, query_context),
+            "published_date_clean": parse_published_date(published_date, query_context, received_at),
             "published_date": published_date,
             "summary_text": (item.get("snippet") or "").replace("\n", " ")[:1000],
             # `publisher` is documented for domain_type=news results.
