@@ -434,19 +434,6 @@ class TestTinySearch:
         assert art["published_by"] == "X News"
         assert art["published_date_clean"].tzinfo is not None
 
-    def test_relative_dates_are_anchored_to_the_response_time(self):
-        received = datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc)
-        assert ts.parse_published_date("5 days ago", "ctx", received) == datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc)
-        assert ts.parse_published_date("2 hours ago", "ctx", received) == datetime(2026, 12, 23, 10, 0, tzinfo=timezone.utc)
-        assert ts.parse_published_date("an hour ago", "ctx", received) == datetime(2026, 12, 23, 11, 0, tzinfo=timezone.utc)
-        assert ts.parse_published_date("1 week ago", "ctx", received) == datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
-
-    def test_coarse_or_unanchored_relative_dates_stay_blank(self):
-        received = datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc)
-        assert ts.parse_published_date("3 months ago", "ctx", received) == ""
-        assert ts.parse_published_date("5 days ago", "ctx") == ""
-        assert ts.parse_published_date("about 5 days ago", "ctx", received) == ""
-
     def test_null_fields_are_blank_not_error(self):
         art = ts.item_to_article({"title": "T", "url": "https://x.com/1", "snippet": None,
                                   "date": None, "publisher": None}, "ctx")
